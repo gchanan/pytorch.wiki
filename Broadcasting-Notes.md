@@ -7,8 +7,6 @@ The rest of this document will describe for each class of function how broadcast
 ## Pointwise functions
 
 ###  Pointwise two tensor operand math functions:
-These functions are:
-
 | torch function |
 | -------------- |
 | add            |
@@ -27,9 +25,6 @@ For the out-of-place functions, these follow normal numpy-style broadcast semant
 In-place functions follow the same rules with the additional restriction that the resulting tensor cannot change size. Note that this is the same behavior as numpy, although I couldn't find numpy documentation to this effect.
 
 ###  Pointwise two tensor operand comparison functions:
-
-These functions are:
-
 | torch function |
 | -------------- |
 | eq             |
@@ -44,8 +39,6 @@ These functions are:
 The broadcasting behavior of these functions is the same as the pointwise math functions.
 
 ### Pointwise three tensor operand math functions:
-
-These functions are:
 | torch function |
 | -------------- |
 | addcdiv        |
@@ -86,11 +79,10 @@ Also note that the combination of changing to broadcasting semantics and changin
 ```
 running_mean = torch.randn(4)
 input = torch.randn(4,4)
-...
 input_mean = input.mean(1)
 diff = torch.sum( (input_mean - running_mean).abs() )
 ```
-With broadcasting and keepdim=False, the sum is over 4 elements, as desired.  With broadcasting and keepdim=True, the broadcasting is over 4*4 elements.
+With broadcasting and keepdim=False, the sum is over 4 elements, as desired.  With broadcasting and keepdim=True, the sum is over 4*4 elements.
 
 The functions that behave this way are:
 * pow
@@ -122,6 +114,7 @@ For example:
 
 Note that while this is referred to as broadcasting, in PyTorch terms this is essentially broadcasting followed by batching+reshaping, i.e. PyTorch only supports the batching case where ndims(A) == ndims(B) == 3 without broadcasting.
 
+For example:
 ```
 >>> a=torch.from_numpy(a_np)
 >>> b=torch.from_numpy(b_np)
@@ -135,33 +128,45 @@ Implementing the numpy behavior won't cause any backwards incompatibility becaus
 ## BLAS functions
 
 ### matmul functions
-* mm
-* mv
-* bmm
+| torch function |
+| -------------- |
+| mm             |
+| mv             |
+| bmm            |
 
-If we take the view that `matmul` dispatches to these function to perform numpy matmul semantics, then these functions themselves don't need broadcasting semantics, i.e. they are lower-level functions.
+If we take the view that `matmul` dispatches to these function to perform numpy matmul semantics, then these functions themselves don't need extra broadcasting or batching semantics, i.e. they are lower-level functions.
 
 ### 1-dimensional functions
-* dot [[numpy.dot](https://docs.scipy.org/doc/numpy/reference/generated/numpy.dot.html)]: no broadcasting
-* ger [[numpy.outer](https://docs.scipy.org/doc/numpy/reference/generated/numpy.outer.html)]: no broadcasting (treats as 1-d)
+| torch function | numpy equivalent | supports batching | supports broadcasting |
+| -------------- | ---------------- | ----------------- | --------------------- |
+| dot            | [numpy.dot](https://docs.scipy.org/doc/numpy/reference/generated/numpy.dot.html) | no | no |
+| ger            | [numpy.outer](https://docs.scipy.org/doc/numpy/reference/generated/numpy.outer.html) | no | no |
+
+Nothing to do here.
 
 ### Fused BLAS functions
 #### Non-batched fused functions
-* addmm
-* addmv
-* addr
+These are:
+
+| torch function |
+| -------------- |
+| addmm          |
+| addmv          |
+| addr           |
 
 These "fused" functions should behave as if the operation were broken up, e.g. addmm(C,A,B) is equivalent to add(C, mm(A,B)).  Given that mm, mv, ger do not broadcast (see above), we should only broadcast the add. 
 
 #### Batched fused functions
-* baddbmm
-* addbmm
+| torch function |
+| -------------- |
+| baddbmm        |
+| addbmm         |
 
 Similar logic to the non-batched functions.  e.g.:
 
 baddbmm(C,A,B) = add(C, bmm(A,B)).  Since bmm does not broadcast, only the add should broadcast.
 
-Putting these together:
+Putting these all together:
 
 | Function      | A.shape       | B.shape | unfused equivalent      | unfused size        | broadcast of C |
 | -------------:| ------------- | ------- | ----------------------- | --------------------- | -------------- |
@@ -224,20 +229,25 @@ Since none of these really support broadcasting (only batching), this should be 
 | gesv              | [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) | yes | yes*, see below |
 
 [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) is actually two functions:
-  * solve:  (m,m), (m,n)->(m,n)
-  * solve1: (m,m), (m)  ->(m)
+```
+  * solve:  (m,m), (m,n) -> (m,n)
+  * solve1: (m,m), (m)   -> (m)
+```
 
 both of which support batching and broadcasting.  `solve1` is selected iff ndims(A) -1 == ndims(b).  This leads to some weird results as the dimensions of the tensors change, e.g:
 ```
 # not solve-1
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(6,15)).shape
 (2, 4, 5, 9, 6, 15)
+
 # not solve-1
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(9,6,15)).shape
 (2, 4, 5, 9, 6, 15)
+
 # not solve-1
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(5,9,6,15)).shape
 (2, 4, 5, 9, 6, 15)
+
 # solve-1, old pattern doesn't work:
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(4,5,9,6,15)).shape
 Traceback (most recent call last):
@@ -249,20 +259,20 @@ ValueError: solve1: Input operand 1 has a mismatch in its core dimension 0, with
 (2, 4, 5, 9, 6)
 ```
 
-This seems unnecessarily complex (different behavior should be different functions).
+This seems unnecessarily complex, i.e. different behavior should be different functions.
 
-`torch.gesv` currently supports A having shape (m,m) and B having shape (m) or (m,k).  B having shape (m) is treated the same as B having shape (m,1) (note: `gels` has the same behavior).
+`torch.gesv` currently supports A having shape (m,m) and B having shape (m) or (m,k).  B having shape (m) is treated the same as B having shape (m,1) (note: `torch.gels` has the same behavior).
 
 Note that we need to make a similar decision as numpy.  Consider the case where B has shape (5,5) and A has shape (5,5,5).  If B is interpreted as a matrix, then the result has shape (5,5,5).  If B is interpreted as a vector, equivalent to (5,5,1) (when viewed as a matrix), then the result has shape (5,5,1).
 
 To avoid these kinds of complications, it seems nicer to just expose two different functions, `gesv` and `gesv1`, where `gesv` will interpret B as a matrix, except in the case where B has 1-dimension, in which case it will behave as now, and `gesv1` will interpret B as a vector.
 
-Note that this is backwards compatible:
+Note that this is backwards compatible because the previous shape of gesv[0] and new shape of gesv[0] for current valid inputs are equivalent:
 
 | A.shape | B.shape     | Previous shape gesv[0]   | New shape gesv[0]   | Shape gesv1[0]                  |
 | ------- | ----------- | ------------------------ | ------------------- | ------------------------------- |
 | (m,m)   | (m)         | (m,1)                    | (m,1)               | (m)                             |
-| (m,m)   | (m,1)       | (m,1)                    | (m,1)               | Error (vector is size 1, not m) |
+| (m,m)   | (m,1)       | (m,1)                    | (m,1)               | (m,1) if m=1, otherwise Error (vector is size 1, not m) |
 | (m,m)   | (m,k), k!=1 | (m,k)                    | (m,k)               | (m,k) if m=k, otherwise Error   |
 
 Note that this isn't ideal, because in the 1-dimensional case the shape of gesv[0] is not the same as the shape of gesv1[0], but that is necessary for backwards compatibility.  The alternative is to change the output shape to (m) (and for `gels`) as well.
