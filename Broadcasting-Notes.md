@@ -30,9 +30,30 @@ Same semantics as the math functions.  These are:
 
 ### Pointwise three-tensor-operand math functions:
 
-Same rules as other pointwise functions, although it's actually easier to implement as expanding all 3 together when out of place (a small proof shows this is equivalent).  When in place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).  These functions are:
+These functions are:
 * addcdiv
 * addcmul
+
+When in place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).
+
+For out of place, the behavior should be equivalent to breaking up the operation.  I.e. addcmul(C,A,B) is equivalent to add(C,mul(A,B)).  With broadcasting behavior, that would mean we first broadcast A and B together, then broadcast the result with C.  It's easier to implement this as broadcasting all 3 operands together to start; here's a proof sketch showing they are equivalent:
+
+```
+consider addcmul, under expansion we want: a + (b * c) = (a + b * c) [all expanded together]
+Let e(i, j) be the expansion of i with j, e(i, j, k) be the expansion of i with j,k
+
+Then a + (b * c) = e(a, e(b,c) * e(c,b)) + e(e(b,c)   * e(c,b), a)
+                 = e(a, e(b,c))          + e(e(b,c)   * e(c,b), a)    (only size matters for second param)
+                 = e(a,b,c)              + e(e(b,c)   * e(c,b), a)    (by associativity of max in expand)
+                 = e(a,b,c)              + e(b,c,a)   * e(c,b,a)      (see L1)
+which is a + b * c all expanded together
+
+L1: Show e(i * j, a) = e(i,a) * e(j,a) where i,j have same size
+Consider any index _{ s_0, ..., s_n}
+e(i * j, a) = (i*j)_{f(s_0), ...,f(s_n)} where f is the expansion of that dimension with a
+            = i_{f(s_0), ..., f(s_n)} * j_{f(s_0), ..., f(s_n)} by definition of pointwise operator
+            = e(i,a) * e(j,a)
+```
 
 ### A note on backwards incompatibility for pointwise functions:
 
