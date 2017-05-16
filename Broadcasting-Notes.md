@@ -156,6 +156,8 @@ Putting these together:
 | baddbmm(C,A,B)| (b,n,m)       |(b,m,p)  | add(C, bmm(A,B))        | add(C, (b,n,p)        | (b,n,p)        |
 | addbmm(C,A,B) | (b,n,m)       |(b,m,p)  | add(C, sum(bmm(A,B),0)) | add(C, sum((b,n,p),0) =<br>add(C, (n,p)) | (n,p)          |
 
+Note that because PyTorch is currently strict about tensor sizes for BLAS operations, there are no backwards compatibility concerns.
+
 ## LAPACK functions
 
 There isn't a 1-to-1 mapping of numpy lapack functions to torch lapack functions, but the numpy.linalg package contains close-ish functions.
