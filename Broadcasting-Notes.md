@@ -24,7 +24,7 @@ These functions are:
 
 For the out-of-place functions, these follow normal numpy-style broadcast semantics.  Batching semantics don't apply, since the operations are pointwise.
 
-In-place functions follow the same rules with the additional restriction that the resulting tensor cannot change size. Note that this is the same behavior numpy, although I couldn't find numpy documentation to this effect.
+In-place functions follow the same rules with the additional restriction that the resulting tensor cannot change size. Note that this is the same behavior as numpy, although I couldn't find numpy documentation to this effect.
 
 ###  Pointwise two tensor operand comparison functions:
 
