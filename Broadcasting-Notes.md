@@ -238,7 +238,7 @@ ValueError: solve1: Input operand 1 has a mismatch in its core dimension 0, with
 
 This seems unnecessarily complex (different behavior should be different functions).
 
-`torch.gesv` currently supports A having shape (m,m) and B having shape (m) or (m,k).  B having shape (m) is treated the same as B having shape (m,1).
+`torch.gesv` currently supports A having shape (m,m) and B having shape (m) or (m,k).  B having shape (m) is treated the same as B having shape (m,1) (note: `gels` has the same behavior).
 
 Note that we need to make a similar decision as numpy.  Consider the case where B has shape (5,5) and A has shape (5,5,5).  If B is interpreted as a matrix, then the result has shape (5,5,5).  If B is interpreted as a vector, equivalent to (5,5,1) (when viewed as a matrix), then the result has shape (5,5,1).
 
@@ -246,11 +246,13 @@ To avoid these kinds of complications, it seems nicer to just expose two differe
 
 Note that this is backwards compatible:
 
-| A.shape | B.shape     | Previous X shape gesv[0]   | New X shape gesv[0]   | New X shape gesv1[0] |
-| ------- | ----------- | ---------------------------| --------------------- | ---------------------- |
-| (m,m)   | (m)         | (m,1)                      | (m,1)                 |                        |
-| (m,m)   | (m,1)       | (m,1)                      | (m,1)                 |                        |
-| (m,m)   | (m,k), k!=1 | (m,k)                      | (m,k)                 |                        |
+| A.shape | B.shape     | Previous shape gesv[0]   | New shape gesv[0]   | Shape gesv1[0]                  |
+| ------- | ----------- | ------------------------ | ------------------- | ------------------------------- |
+| (m,m)   | (m)         | (m,1)                    | (m,1)               | (m)                             |
+| (m,m)   | (m,1)       | (m,1)                    | (m,1)               | Error (vector is size 1, not m) |
+| (m,m)   | (m,k), k!=1 | (m,k)                    | (m,k)               | (m,k) if m=k, otherwise Error   |
+
+Note that this isn't ideal, because in the 1-dimensional case the shape of gesv[0] is not the same as the shape of gesv1[0], but that is necessary for backwards compatibility.  The alternative is to change the output shape to (m) (and for `gels`) as well.
 
 ## Current Status
 
