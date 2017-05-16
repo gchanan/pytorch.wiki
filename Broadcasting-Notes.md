@@ -107,18 +107,20 @@ If we take the view that `matmul` dispatches to these function to perform numpy 
 * dot [[numpy.dot](https://docs.scipy.org/doc/numpy/reference/generated/numpy.dot.html)]: no broadcasting
 * ger [[numpy.outer](https://docs.scipy.org/doc/numpy/reference/generated/numpy.outer.html)]: no broadcasting (treats as 1-d)
 
-### Fused, non-batched BLAS functions
+### Fused BLAS functions
 * addmm
 * addmv
 * addr
+* addbmm
 
-These "fused" functions should behave as if the operation were broken up, e.g. addmm(C,A,B) is equivalent to add(C,mm(A,B)).  Given the mm, mv, and ger do not broadcast (see above), we should only broadcast the add.  So:
+These "fused" functions should behave as if the operation were broken up, e.g. addmm(C,A,B) is equivalent to add(C,mm(A,B)).  Given that mm, mv, ger, bmm do not broadcast (see above), we should only broadcast the add.  So:
 
 | Function      | A.shape       | B.shape | broadcast of C|
 | -------------:| ------------- | ------- | ------------- |
 | addmm(C,A,B)  | (n,m)         |(m,p)    |(n,p)          |
 | addmv(C,A,B)  | (n,m)         |(m)      |(n)            |
 | addr(C,A,B)   | (n)           |(m)      |(n,m)          |
+| addbmm(C,A,B) | (b,n,m)       |(b,m,p)  |(b,n,p)        |
 
 ## LAPACK functions
 
@@ -172,3 +174,12 @@ These are:
 * qr
 * svd
 * symeig
+
+## Current Status
+
+| Type          | Status                                                  |
+| ------------- | ------------------------------------------------------- |
+| pointwise     | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
+| matmul        | in progress                                             |
+| BLAS          | in progress                                             |
+| LAPACK        | not started                                             |
