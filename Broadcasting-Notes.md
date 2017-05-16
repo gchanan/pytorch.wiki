@@ -184,24 +184,25 @@ array([[[-1.,  1.],
         [ 1.,  0.]]])
 ```
 
-| torch function(s) | numpy equivalent | supports batching |
-| ----------------- | ---------------- | ----------------- |
+| torch function(s) | numpy/scipy equivalent | supports batching |
+| ----------------- | ---------------------- | ----------------- |
 | inverse           | [numpy.linalg.inv](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.inv.html) | yes |
 | eig               | [numpy.linalg.eig](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eig.html) | yes |
 | symeig            | [numpy.linalg.eigh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eigh.html) | yes |
-| | 
-btrifact
-* btrisolve
-* geqrf
-* orgqr
-* ormqr
-* potrf
-* potri
-* pstrf
-* qr
-* svd
+| qr                | [numpy.linalg.qr](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.qr.html) | no |
+| svd               | [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html) | yes |
+| qeqrf             | [scipy.linalg.lapack.dqeqrt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dgeqrf.html) | no |
+| orgqr             | [scipy.linalg.lapack.dorgqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dorgqr.html) | no |
+| ormqr             | [scipy.linalg.lapack.dormqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dormqr.html) | no |
+| potrf             | [scipy.linalg.lapack.potrf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrf.html) | no |
+| potri             | [scipy.linalg.lapack.dpotri](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotri.html) | no |
 
-* potrs
+
+* btrifact
+* btrisolve
+* pstrf
+
+* potrs https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.linalg.lapack.dpotrs.html#scipy.linalg.lapack.dpotrs
 
 ### 2 tensor operand LAPACK functions
 numpy.linalg two n-d array argument functions with torch equivalents are:
