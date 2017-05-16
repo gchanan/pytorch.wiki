@@ -28,7 +28,7 @@ In-place functions follow the same rules with the additional restriction that th
 
 ###  Pointwise two tensor operand comparison functions:
 
-These functions are are:
+These functions are:
 | torch function |
 | -------------- |
 | eq             |
