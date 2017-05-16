@@ -2,7 +2,7 @@ I've looked into what numpy describes as [broadcasting](https://docs.scipy.org/d
 * broadcasting (as defined in above link)
 * batching
 
-The rest of this document will describe for each function type how broadcasting and/or batching should be implemented.
+The rest of this document will describe for each class of function how broadcasting and/or batching should be implemented.
 
 ## Pointwise functions
 
