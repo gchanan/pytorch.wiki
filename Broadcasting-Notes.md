@@ -1,4 +1,4 @@
-I've looked into this and what numpy describes as "[broadcasting](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)" are in my opinion two different features:
+I've looked into what numpy describes as "[broadcasting](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)" are in my opinion two different PyTorch features:
 * broadcasting (as defined in above link)
 * batching
 
