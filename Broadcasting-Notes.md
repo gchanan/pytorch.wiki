@@ -275,7 +275,9 @@ Note that this is backwards compatible because the previous shape of gesv[0] and
 | (m,m)   | (m,1)         | (m,1)                    | (m,1)               | (m,1) if m=1,<br> otherwise Error (vector is size 1, not m) |
 | (m,m)   | (m,k),<br>k != 1 | (m,k)                    | (m,k)               | (m,k) if m=k,<br> otherwise  Error (vector is size k, not m)   |
 
-Note that this isn't ideal, because in the 1-dimensional case the shape of gesv[0] is not the same as the shape of gesv1[0], but that is necessary for backwards compatibility.  The alternative is to change the output shape to (m) (and for `gels`) as well.
+Note that this isn't ideal, because in the case where B is 1-dimensional, the shape of gesv[0] is not the same as the shape of gesv1[0], but that is necessary for backwards compatibility.  In other cases (e.g. with pointwise functions), we have preferred numpy semantics over backwards compatibility, but in this case, given that numpy doesn't have (in my opinion) reasonable semantics, we should prefer backwards compatibility.
+
+The alternative, preferring consistency over backwards compatibility, is to change the output shape in the 1-dimensional B case to (m) [from (m,1)] (and for `gels`) as well.
 
 ## Current Status
 
