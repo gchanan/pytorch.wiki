@@ -92,6 +92,8 @@ Note that this is essentially broadcasting and batching combined, i.e. PyTorch o
 8.881784197001252e-16
 ```
 
+Implementing the numpy behavior won't cause any backwards incompatibility because PyTorch currently errors out if the dimensionality of either input is greater than 2.
+
 ## (non-fused) BLAS functions
 
 ## Fused BLAS functions
