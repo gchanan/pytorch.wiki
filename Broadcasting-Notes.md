@@ -279,11 +279,11 @@ Note that this isn't ideal, because in the case where B is 1-dimensional, the sh
 
 The alternative, preferring consistency over backwards compatibility, is to change the output shape in the 1-dimensional B case to (m) [from (m,1)] (and for `gels`) as well.
 
-## Current Status
+## Current Status/Summary
 
-| Type          | Status                                                  |
-| ------------- | ------------------------------------------------------- |
-| pointwise     | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
-| matmul        | in progress                                             |
-| BLAS          | in progress                                             |
-| LAPACK        | not started                                             |
+| Type          | Summary | Backwards Compatibile? | Status                                             |
+| ------------- | ------- | ---------------------- |-------------------------- |
+| pointwise     | same behavior as numpy   | no | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
+| matmul        | same behavior as numpy | yes |in progress                                             |
+| BLAS          | add broadcasts for fused functions   | yes | in progress                                             |
+| LAPACK        | gesv splits into gesv and gesv1   | yes | not started                                             |
