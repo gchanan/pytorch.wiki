@@ -184,26 +184,32 @@ array([[[-1.,  1.],
         [ 1.,  0.]]])
 ```
 
-| torch function(s) | numpy/scipy equivalent | supports batching |
-| ----------------- | ---------------------- | ----------------- |
-| inverse           | [numpy.linalg.inv](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.inv.html) | yes |
-| eig               | [numpy.linalg.eig](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eig.html) | yes |
-| symeig            | [numpy.linalg.eigh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eigh.html) | yes |
-| qr                | [numpy.linalg.qr](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.qr.html) | no |
-| svd               | [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html) | yes |
-| btrifact          | [scipy.linalg.lu_factor](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_factor.html) | no |
-| btrisolve         | [scipy.linalg.lu_solve](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_solve.html) | no |
-| qeqrf             | [scipy.linalg.lapack.dqeqrt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dgeqrf.html) | no |
-| orgqr             | [scipy.linalg.lapack.dorgqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dorgqr.html) | no |
-| ormqr             | [scipy.linalg.lapack.dormqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dormqr.html) | no |
-| potrf             | [scipy.linalg.lapack.potrf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrf.html) | no |
-| potri             | [scipy.linalg.lapack.dpotri](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotri.html) | no |
-| potrs             | [scipy.linalg.lapack.dpotrs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrs.html) | no |
-| pstrf             | none, [numpy.linalg.cholesky](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.cholesky.html) closest? | yes |
+| torch function    | numpy/scipy equivalent | supports batching | supports broadcasting |
+| ----------------- | ---------------------- | ----------------- | --------------------- |
+| inverse           | [numpy.linalg.inv](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.inv.html) | yes | no |
+| eig               | [numpy.linalg.eig](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eig.html) | yes | no |
+| symeig            | [numpy.linalg.eigh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eigh.html) | yes | no |
+| qr                | [numpy.linalg.qr](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.qr.html) | no | no |
+| svd               | [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html) | yes | no |
+| btrifact          | [scipy.linalg.lu_factor](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_factor.html) | no | no |
+| btrisolve         | [scipy.linalg.lu_solve](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_solve.html) | no | no |
+| qeqrf             | [scipy.linalg.lapack.dqeqrt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dgeqrf.html) | no | no |
+| orgqr             | [scipy.linalg.lapack.dorgqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dorgqr.html) | no | no |
+| ormqr             | [scipy.linalg.lapack.dormqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dormqr.html) | no | no |
+| potrf             | [scipy.linalg.lapack.potrf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrf.html) | no | no |
+| potri             | [scipy.linalg.lapack.dpotri](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotri.html) | no | no |
+| potrs             | [scipy.linalg.lapack.dpotrs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrs.html) | no | no |
+| pstrf             | none, [numpy.linalg.cholesky](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.cholesky.html) closest? | yes | no |
 
 Since none of these really support broadcasting (only batching), this should be viewed as a separate issue.
 
 ### 2 tensor operand LAPACK functions
+
+| torch function    | numpy/scipy equivalent | supports batching | supports broadcasting |
+| ----------------- | ---------------------- | ----------------- | --------------------- |
+| gels              | [numpy.linalg.lstsq](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.lstsq.html) | yes | no |
+| gesv              | [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) | yes | yes |
+
 numpy.linalg two n-d array argument functions with torch equivalents are:
 * lstsq (~ torch.gels)
 No broadcasting
