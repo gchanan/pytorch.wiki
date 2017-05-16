@@ -1,10 +1,10 @@
-I've looked into this and what numpy describes as "broadcasting" (see https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html) are in my opinion multiple different features.
+I've looked into this and what numpy describes as "broadcasting" (see [here](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)) are in my opinion multiple different features.
 
 ## Pointwise functions
 
 ###  Pointwise two-tensor-operand math functions:
 
-For out of the place functions, these follow normal numpy-style broadcast semantics.  In-place functions follow the same rules with the restriction that the resulting tensor cannot change size (this is the same as numpy, although I couldn't find documentation to this effect).  These functions are:
+For out of the place functions, these follow normal numpy-style broadcast semantics.  In-place functions follow the same rules with the restriction that the resulting tensor cannot change size (this is the same as numpy, although I couldn't find numpy documentation to this effect).  These functions are:
 * add
 * atan2
 * div
@@ -30,11 +30,11 @@ Same semantics as the math functions.  These are:
 
 ### Pointwise three-tensor-operand math functions:
 
-Same rules as other pointwise functions, although it's actually easier to implement as expanding all 3 together when out of place (a small proof shows this is equivalent).  When in place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operator case).  These functions are:
+Same rules as other pointwise functions, although it's actually easier to implement as expanding all 3 together when out of place (a small proof shows this is equivalent).  When in place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).  These functions are:
 * addcdiv
 * addcmul
 
-### A note on backwards incompatibility:
+### A note on backwards incompatibility for pointwise functions:
 
 Some torch functions previously allowed relaxed pointwise shape requirements: as long as the number of elements were equal the arguments were accepted and the pointwise operation behaved as if the tensors were 1-d (the result is the same as the first argument).
 
