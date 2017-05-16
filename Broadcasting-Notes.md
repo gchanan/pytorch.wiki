@@ -8,7 +8,7 @@ The rest of this document will describe for each class of function how broadcast
 
 ###  Pointwise two tensor operand math functions:
 
-For out of the place functions, these follow normal numpy-style broadcast semantics.  In-place functions follow the same rules with the restriction that the resulting tensor cannot change size (this is the same as numpy, although I couldn't find numpy documentation to this effect).  These functions are:
+For the out-of-place functions, these follow normal numpy-style broadcast semantics.  In-place functions follow the same rules with the restriction that the resulting tensor cannot change size (this is the same as numpy, although I couldn't find numpy documentation to this effect).  These functions are:
 * add
 * atan2
 * div
@@ -38,9 +38,9 @@ These functions are:
 * addcdiv
 * addcmul
 
-When in place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).
+When in-place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).
 
-For out of place, the behavior should be equivalent to breaking up the operation.  I.e. addcmul(C,A,B) is equivalent to add(C,mul(A,B)).  With broadcasting behavior, that would mean we first broadcast A and B together, then broadcast the result with C.  It's easier to implement this as broadcasting all 3 operands together to start; here's a proof sketch showing they are equivalent:
+For out-of-place, the behavior should be equivalent to breaking up the operation.  I.e. addcmul(C,A,B) is equivalent to add(C,mul(A,B)).  With broadcasting behavior, that would mean we first broadcast A and B together, then broadcast the result with C.  It's easier to implement this as broadcasting all 3 operands together to start; here's a proof sketch showing they are equivalent:
 
 ```
 consider addcmul, under expansion we want: a + (b * c) = (a + b * c) [all expanded together]
