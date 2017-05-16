@@ -208,16 +208,12 @@ Since none of these really support broadcasting (only batching), this should be 
 | torch function    | numpy/scipy equivalent | supports batching | supports broadcasting |
 | ----------------- | ---------------------- | ----------------- | --------------------- |
 | gels              | [numpy.linalg.lstsq](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.lstsq.html) | yes | no |
-| gesv              | [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) | yes | yes |
+| gesv              | [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) | yes | yes*, see below |
 
-numpy.linalg two n-d array argument functions with torch equivalents are:
-* lstsq (~ torch.gels)
-No broadcasting
-* solve (~ torch.gesv)
-Is actually two functions:
+[numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) is actually two functions:
   * solve:  (m,m), (m,n)->(m,n)
   * solve1: (m,m,  (m)   ->(m)
-both of which support "batched/stacked broadcasting".  solve1 is selected iff ndims(A) -1 == ndims(b).  This leads to some weird results as the dimensions of the tensors change, e.g:
+both of which support batching and broadcasting.  solve1 is selected iff ndims(A) -1 == ndims(b).  This leads to some weird results as the dimensions of the tensors change, e.g:
 ```
 # not solve-1
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(6,15)).shape
