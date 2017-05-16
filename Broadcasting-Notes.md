@@ -244,6 +244,14 @@ Note that we need to make a similar decision as numpy.  Consider the case where 
 
 To avoid these kinds of complications, it seems nicer to just expose two different functions, `gesv` and `gesv1`, where `gesv` will interpret B as a matrix, except in the case where B has 1-dimension, in which case it will behave as now, and `gesv1` will interpret B as a vector.
 
+Note that this is backwards compatible:
+
+| A.shape | B.shape     | Previous X shape gesv[0]   | New X shape gesv[0]   | New X shape gesv1[0] |
+| ------- | ----------- | ---------------------------| --------------------- | ---------------------- |
+| (m,m)   | (m)         | (m,1)                      | (m,1)                 |                        |
+| (m,m)   | (m,1)       | (m,1)                      | (m,1)                 |                        |
+| (m,m)   | (m,k), k!=1 | (m,k)                      | (m,k)                 |                        |
+
 ## Current Status
 
 | Type          | Status                                                  |
