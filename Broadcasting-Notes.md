@@ -162,9 +162,10 @@ Note that because PyTorch is currently strict about tensor sizes for BLAS operat
 
 ## LAPACK functions
 
-There isn't a 1-to-1 mapping of numpy lapack functions to torch lapack functions, but the numpy.linalg package contains close-ish functions.
+There isn't a 1-to-1 mapping of numpy lapack functions to torch lapack functions, but the numpy.linalg package contains close analogs.
 
-Many numpy.linalg functions with a single ndarray operand claim they support broadcasting (see e.g. [nympy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html)), which is strange because broadcasting is only described in terms of two operands.  What they actually seem to mean is they support "batched/stacked broadcasting" (a-la matmul).  These numpy.linalg functions are: inv, eigvals, eigvalsh, eig, eigh, svd, slogdet, pinv, det, cholesky.
+### 1-dimensional functions
+Many numpy.linalg functions with a single ndarray operand claim they support broadcasting (see e.g. [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html)), which is strange because broadcasting is only described in terms of two operands.  What numpy actually seems to mean is that it supports batching (a-la matmul).  These numpy.linalg functions are: inv, eigvals, eigvalsh, eig, eigh, svd, slogdet, pinv, det, cholesky.
 
 numpy.linalg two n-d array argument functions with torch equivalents are:
 * lstsq (~ torch.gels)
