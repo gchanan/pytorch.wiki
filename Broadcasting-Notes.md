@@ -236,6 +236,12 @@ ValueError: solve1: Input operand 1 has a mismatch in its core dimension 0, with
 (2, 4, 5, 9, 6)
 ```
 
+This seems unnecessarily complex (different behavior should be different functions).  `torch.gesv` currently supports A having shape (m,m) and B having shape (m) or (m,k).  B having shape (m) is treated the same as B having shape (m,1).
+
+Note that we need to make a similar decision as numpy.  Consider the case where B has shape (5,5) and A has shape (5,5,5).  If B is interpreted as a matrix, then the result has shape (5,5,5).  If B is interpreted as a vector, equivalent to (5,5,1), then the result has shape (5,5,1).
+
+To avoid these kinds of complications, it seems nicer to just expose two different functions, `gesv` and `gesv1`, where `gesv` will interpret B as a matrix, except in the case where B has 1-dimension, in which case it will behave as now, and `gesv1` will interpret B as a vector.
+
 ## Current Status
 
 | Type          | Status                                                  |
