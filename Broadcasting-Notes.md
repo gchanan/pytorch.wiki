@@ -196,11 +196,11 @@ array([[[-1.,  1.],
 | ormqr             | [scipy.linalg.lapack.dormqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dormqr.html) | no |
 | potrf             | [scipy.linalg.lapack.potrf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrf.html) | no |
 | potri             | [scipy.linalg.lapack.dpotri](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotri.html) | no |
+| pstrf             | none, [numpy.linalg.cholesky](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.cholesky.html) closest? | yes |
 
 
 * btrifact
 * btrisolve
-* pstrf
 
 * potrs https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.linalg.lapack.dpotrs.html#scipy.linalg.lapack.dpotrs
 
@@ -233,26 +233,6 @@ ValueError: solve1: Input operand 1 has a mismatch in its core dimension 0, with
 >>> np.linalg.solve(np.random.randn(2,4,5,9,6,6), np.random.randn(2,4,5,9,6)).shape
 (2, 4, 5, 9, 6)
 ```
-
-These are:
-* btrifact
-* btrisolve
-* eig
-* gels
-* geqrf
-* gesv
-* inverse
-* orgqr
-* ormqr
-* potrf
-* potri
-* potrs
-* pstrf
-* qr
-* svd
-* symeig
-
-These numpy.linalg functions are: inv, eigvals, eigvalsh, eig, eigh, svd, slogdet, pinv, det, cholesky.
 
 ## Current Status
 
