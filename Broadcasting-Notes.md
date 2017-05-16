@@ -1,4 +1,4 @@
-I've looked into this and what numpy describes as "broadcasting" (see [here](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)) are in my opinion multiple different features.
+I've looked into this and what numpy describes as "[broadcasting](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)" are in my opinion multiple different features.
 
 ## Pointwise functions
 
