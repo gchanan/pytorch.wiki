@@ -1,4 +1,6 @@
-I've looked into this and what numpy describes as "[broadcasting](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)" are in my opinion multiple different features.
+I've looked into this and what numpy describes as "[broadcasting](https://docs.scipy.org/doc/numpy/user/basics.broadcasting.html)" are in my opinion two different features:
+* broadcasting (as defined in above link)
+* batching
 
 ## Pointwise functions
 
@@ -103,7 +105,7 @@ For example:
 (5, 2, 5, 3)
 ```
 
-Note that this is essentially broadcasting and batching combined, i.e. PyTorch only supports the case where ndims(A) == ndims(B) == 3 without broadcasting.
+Note that while this is referred to as broadcasting, in PyTorch terms this is essentially broadcasting followed by batching (with reshaping), i.e. PyTorch only supports the batching case where ndims(A) == ndims(B) == 3 without broadcasting.
 
 ```
 >>> a=torch.from_numpy(a_np)
