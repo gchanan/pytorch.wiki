@@ -75,11 +75,22 @@ PyTorch doesn't currently implement the case where the dimensionality is greater
 
 For example:
 ```
->>> (np.random.randn(2,5,7) @ np.random.randn(5,2,7,3)).shape
+>>> a_np = np.random.randn(2,5,7)
+>>> b_np = np.random.randn(5,2,7,3)
+>>> c_np = a_np @ b_np
+>>> c_np.shape
 (5, 2, 5, 3)
 ```
 
 Note that this is essentially broadcasting and batching combined, i.e. PyTorch only supports the case where ndims(A) == ndims(B) == 3 without broadcasting.
+
+```
+>>> a=torch.from_numpy(a_np)
+>>> b=torch.from_numpy(b_np)
+>>> c=torch.bmm(a.expand(5,2,5,7).contiguous().view(10,5,7),b.view(10,7,3)).view(5,2,5,3)
+>>> (c-torch.from_numpy(c_np)).abs().max()
+8.881784197001252e-16
+```
 
 ## (non-fused) BLAS functions
 
