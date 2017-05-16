@@ -29,6 +29,7 @@ In-place functions follow the same rules with the additional restriction that th
 ###  Pointwise two tensor operand comparison functions:
 
 These functions are:
+
 | torch function |
 | -------------- |
 | eq             |
@@ -45,8 +46,10 @@ The broadcasting behavior of these functions is the same as the pointwise math f
 ### Pointwise three tensor operand math functions:
 
 These functions are:
-* addcdiv
-* addcmul
+| torch function |
+| -------------- |
+| addcdiv        |
+| addcmul        |
 
 When in-place, the non-result tensors are broadcast to the size of the resulting tensor (i.e. same behavior as the 2-operand case).
 
