@@ -270,10 +270,10 @@ To avoid these kinds of complications, it seems nicer to just expose two differe
 Note that this is backwards compatible because the previous shape of gesv[0] and new shape of gesv[0] for current valid inputs are equivalent:
 
 | A.shape | B.shape     | Previous shape gesv[0]   | New shape gesv[0]   | Shape gesv1[0]                  |
-| ------- | ----------- | ------------------------ | ------------------- | ------------------------------- |
-| (m,m)   | (m)         | (m,1)                    | (m,1)               | (m)                             |
-| (m,m)   | (m,1)       | (m,1)                    | (m,1)               | (m,1) if m=1, otherwise Error (vector is size 1, not m) |
-| (m,m)   | (m,k), k!=1 | (m,k)                    | (m,k)               | (m,k) if m=k, otherwise Error   |
+| ------- | ------------- | ------------------------ | ------------------- | ------------------------------- |
+| (m,m)   | (m)           | (m,1)                    | (m,1)               | (m)                             |
+| (m,m)   | (m,1)         | (m,1)                    | (m,1)               | (m,1) if m=1,<br> otherwise Error (vector is size 1, not m) |
+| (m,m)   | (m,k),<br>k != 1 | (m,k)                    | (m,k)               | (m,k) if m=k,<br> otherwise  Error (vector is size k, not m)   |
 
 Note that this isn't ideal, because in the 1-dimensional case the shape of gesv[0] is not the same as the shape of gesv1[0], but that is necessary for backwards compatibility.  The alternative is to change the output shape to (m) (and for `gels`) as well.
 
