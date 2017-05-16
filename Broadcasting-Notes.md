@@ -65,7 +65,21 @@ The functions that behave this way are:
 * addcmul
 * addcdiv
 
-### Matmul
+### matmul
+
+Rules for numpy matmul are [here](https://docs.scipy.org/doc/numpy/reference/generated/numpy.matmul.html).
+
+PyTorch doesn't currently implement the case where the dimensionality is greater than 2:
+
+> If either argument is N-D, N > 2, it is treated as a stack of matrices residing in the last two indexes and broadcast accordingly.
+
+For example:
+```
+>>> (np.random.randn(2,5,7) @ np.random.randn(5,2,7,3)).shape
+(5, 2, 5, 3)
+```
+
+Note that this is essentially broadcasting and batching combined, i.e. PyTorch only supports the case where ndims(A) == ndims(B) == 3 without broadcasting.
 
 ### (non-fused) BLAS functions
 
