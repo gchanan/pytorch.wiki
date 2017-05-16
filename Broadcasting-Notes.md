@@ -99,8 +99,9 @@ Implementing the numpy behavior won't cause any backwards incompatibility becaus
 For functions:
 * mm
 * mv
+* bmm
 
-If we take the view that `matmul` dispatches to these function (or bmm) to perform numpy matmul semantics, then these functions themselves don't need broadcasting semantics, i.e. they are lower-level functions.
+If we take the view that `matmul` dispatches to these function to perform numpy matmul semantics, then these functions themselves don't need broadcasting semantics, i.e. they are lower-level functions.
 
 * dot [[numpy.dot](https://docs.scipy.org/doc/numpy/reference/generated/numpy.dot.html)]: no broadcasting
 * ger [[numpy.outer](https://docs.scipy.org/doc/numpy/reference/generated/numpy.outer.html)]: no broadcasting (treats as 1-d)
