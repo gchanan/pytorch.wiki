@@ -150,7 +150,7 @@ baddbmm(C,A,B) = add(C, bmm(A,B)).  Since bmm does not broadcast, only the add s
 
 Putting these together:
 
-| Function      | A.shape       | B.shape | non-fused equivalent    | non-fused size        | broadcast of C |
+| Function      | A.shape       | B.shape | unfused equivalent      | unfused size        | broadcast of C |
 | -------------:| ------------- | ------- | ----------------------- | --------------------- | -------------- |
 | addmm(C,A,B)  | (n,m)         |(m,p)    | add(C, mm(A,B))         | add(C, (n,m))         | (n,m)          |
 | addmv(C,A,B)  | (n,m)         |(m)      | add(C, mv(A,B))         | add(C, (n))           | (n)            |
@@ -158,7 +158,7 @@ Putting these together:
 | baddbmm(C,A,B)| (b,n,m)       |(b,m,p)  | add(C, bmm(A,B))        | add(C, (b,n,p)        | (b,n,p)        |
 | addbmm(C,A,B) | (b,n,m)       |(b,m,p)  | add(C, sum(bmm(A,B),0)) | add(C, sum((b,n,p),0) =<br>add(C, (n,p)) | (n,p)          |
 
-Note that because PyTorch is currently strict about tensor sizes for BLAS operations, there are no backwards compatibility concerns.
+Note that because PyTorch is currently strict about tensor sizes for BLAS operations, there are no backwards compatibility concerns with implementing this type of broadcasting.
 
 ## LAPACK functions
 
