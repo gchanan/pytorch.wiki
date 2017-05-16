@@ -65,7 +65,7 @@ The functions that behave this way are:
 * addcmul
 * addcdiv
 
-### matmul
+## matmul
 
 Rules for numpy matmul are [here](https://docs.scipy.org/doc/numpy/reference/generated/numpy.matmul.html).
 
@@ -81,11 +81,11 @@ For example:
 
 Note that this is essentially broadcasting and batching combined, i.e. PyTorch only supports the case where ndims(A) == ndims(B) == 3 without broadcasting.
 
-### (non-fused) BLAS functions
+## (non-fused) BLAS functions
 
-### Fused BLAS functions
+## Fused BLAS functions
 
-### LAPACK functions
+## LAPACK functions
 
 There isn't a 1-to-1 mapping of numpy lapack functions to torch lapack functions, but the numpy.linalg package contains close-ish functions.
 
