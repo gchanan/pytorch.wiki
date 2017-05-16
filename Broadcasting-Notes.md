@@ -191,18 +191,17 @@ array([[[-1.,  1.],
 | symeig            | [numpy.linalg.eigh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eigh.html) | yes |
 | qr                | [numpy.linalg.qr](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.qr.html) | no |
 | svd               | [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html) | yes |
+| btrifact          | [scipy.linalg.lu_factor](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_factor.html) | no |
+| btrisolve         | [scipy.linalg.lu_solve](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu_solve.html) | no |
 | qeqrf             | [scipy.linalg.lapack.dqeqrt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dgeqrf.html) | no |
 | orgqr             | [scipy.linalg.lapack.dorgqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dorgqr.html) | no |
 | ormqr             | [scipy.linalg.lapack.dormqr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dormqr.html) | no |
 | potrf             | [scipy.linalg.lapack.potrf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrf.html) | no |
 | potri             | [scipy.linalg.lapack.dpotri](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotri.html) | no |
+| potrs             | [scipy.linalg.lapack.dpotrs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lapack.dpotrs.html) | no |
 | pstrf             | none, [numpy.linalg.cholesky](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.cholesky.html) closest? | yes |
 
-
-* btrifact
-* btrisolve
-
-* potrs https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.linalg.lapack.dpotrs.html#scipy.linalg.lapack.dpotrs
+Since none of these really support broadcasting (only batching), this should be viewed as a separate issue.
 
 ### 2 tensor operand LAPACK functions
 numpy.linalg two n-d array argument functions with torch equivalents are:
