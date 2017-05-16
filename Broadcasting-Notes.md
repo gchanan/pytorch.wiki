@@ -22,7 +22,7 @@ These functions are:
 | dist           |
 | sub            |
 
-For the out-of-place functions, these follow normal numpy-style broadcast semantics.
+For the out-of-place functions, these follow normal numpy-style broadcast semantics.  Batching semantics don't apply, since the operations are pointwise.
 
 In-place functions follow the same rules with the restriction that the resulting tensor cannot change size. Note that this is the same behavior numpy, although I couldn't find numpy documentation to this effect.
 
