@@ -212,7 +212,7 @@ Since none of these really support broadcasting (only batching), this should be 
 
 [numpy.linalg.solve](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.solve.html) is actually two functions:
   * solve:  (m,m), (m,n)->(m,n)
-  * solve1: (m,m,  (m)   ->(m)
+  * solve1: (m,m), (m)  ->(m)
 both of which support batching and broadcasting.  solve1 is selected iff ndims(A) -1 == ndims(b).  This leads to some weird results as the dimensions of the tensors change, e.g:
 ```
 # not solve-1
