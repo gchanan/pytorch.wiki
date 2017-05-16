@@ -165,7 +165,43 @@ Note that because PyTorch is currently strict about tensor sizes for BLAS operat
 There isn't a 1-to-1 mapping of numpy lapack functions to torch lapack functions, but the numpy.linalg package contains close analogs.
 
 ### 1 tensor operand LAPACK functions
-Many numpy.linalg functions with a single ndarray operand claim they support broadcasting (see e.g. [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html)), which is strange because broadcasting is only described in terms of two operands.  What numpy actually seems to mean is that it supports batching+reshaping (a-la matmul).  These numpy.linalg functions are: inv, eigvals, eigvalsh, eig, eigh, svd, slogdet, pinv, det, cholesky.
+Many numpy.linalg functions with a single ndarray operand claim they support broadcasting (see e.g. [numpy.linalg.svd](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.svd.html)), which is strange because broadcasting is only described in terms of two operands.  What numpy actually seems to mean is that it supports batching+reshaping (a-la matmul), i.e.:
+
+```
+>>> a=np.array([[0,1], [1,1]])
+>>> b=np.array([[0,1], [1,1]])
+>>> np.linalg.inv(a)
+array([[-1.,  1.],
+       [ 1.,  0.]])
+>>> np.linalg.inv(b)
+array([[-1.,  1.],
+       [ 1.,  0.]])
+>>> np.linalg.inv([a,b])
+array([[[-1.,  1.],
+        [ 1.,  0.]],
+
+       [[-1.,  1.],
+        [ 1.,  0.]]])
+```
+
+| torch function(s) | numpy equivalent | supports batching |
+| ----------------- | ---------------- | ----------------- |
+| inverse           | [numpy.linalg.inv](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.inv.html) | yes |
+| eig               | [numpy.linalg.eig](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eig.html) | yes |
+| symeig            | [numpy.linalg.eigh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.eigh.html) | yes |
+| | 
+btrifact
+* btrisolve
+* geqrf
+* orgqr
+* ormqr
+* potrf
+* potri
+* pstrf
+* qr
+* svd
+
+* potrs
 
 ### 2 tensor operand LAPACK functions
 numpy.linalg two n-d array argument functions with torch equivalents are:
@@ -214,6 +250,8 @@ These are:
 * qr
 * svd
 * symeig
+
+These numpy.linalg functions are: inv, eigvals, eigvalsh, eig, eigh, svd, slogdet, pinv, det, cholesky.
 
 ## Current Status
 
