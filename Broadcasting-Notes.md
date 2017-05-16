@@ -115,7 +115,7 @@ Note that this is essentially broadcasting and batching combined, i.e. PyTorch o
 
 Implementing the numpy behavior won't cause any backwards incompatibility because PyTorch currently errors out if the dimensionality of either input is greater than 2.
 
-## (non-fused) BLAS functions
+## BLAS functions
 
 ### matmul functions
 * mm
@@ -129,19 +129,30 @@ If we take the view that `matmul` dispatches to these function to perform numpy 
 * ger [[numpy.outer](https://docs.scipy.org/doc/numpy/reference/generated/numpy.outer.html)]: no broadcasting (treats as 1-d)
 
 ### Fused BLAS functions
+#### Non-batched fused functions
 * addmm
 * addmv
 * addr
+
+These "fused" functions should behave as if the operation were broken up, e.g. addmm(C,A,B) is equivalent to add(C, mm(A,B)).  Given that mm, mv, ger do not broadcast (see above), we should only broadcast the add. 
+
+#### Batched fused functions
+* baddbmm
 * addbmm
 
-These "fused" functions should behave as if the operation were broken up, e.g. addmm(C,A,B) is equivalent to add(C,mm(A,B)).  Given that mm, mv, ger, bmm do not broadcast (see above), we should only broadcast the add.  So:
+Similar logic to the non-batched functions.  e.g.:
 
-| Function      | A.shape       | B.shape | broadcast of C|
-| -------------:| ------------- | ------- | ------------- |
-| addmm(C,A,B)  | (n,m)         |(m,p)    |(n,p)          |
-| addmv(C,A,B)  | (n,m)         |(m)      |(n)            |
-| addr(C,A,B)   | (n)           |(m)      |(n,m)          |
-| addbmm(C,A,B) | (b,n,m)       |(b,m,p)  |(b,n,p)        |
+baddbmm(C,A,B) = add(C, bmm(A,B)).  Since bmm does not broadcast, only the add should broadcast.
+
+Putting these together:
+
+| Function      | A.shape       | B.shape | non-fused equivalent    | non-fused size        | broadcast of C |
+| -------------:| ------------- | ------- | ----------------------- | --------------------- | -------------- |
+| addmm(C,A,B)  | (n,m)         |(m,p)    | add(C, mm(A,B))         | add(C, (n,m))         | (n,m)          |
+| addmv(C,A,B)  | (n,m)         |(m)      | add(C, mv(A,B))         | add(C, (n))           | (n)            |
+| addr(C,A,B)   | (n)           |(m)      | add(C, ger(A,B))        | add(C, (n,m))         | (n,m)          |
+| baddbmm(C,A,B)| (b,n,m)       |(b,m,p)  | add(C, bmm(A,B))        | add(C, (b,n,p)        | (b,n,p)        |
+| addbmm(C,A,B) | (b,n,m)       |(b,m,p)  | add(C, sum(bmm(A,B),0)) | add(C, sum((b,n,p),0) | (n,p)          |
 
 ## LAPACK functions
 
