@@ -96,6 +96,14 @@ Implementing the numpy behavior won't cause any backwards incompatibility becaus
 
 ## (non-fused) BLAS functions
 
+For functions:
+* mm
+* mv
+If we take the view that `matmul` dispatches to these function (or bmm) to perform numpy matmul semantics, then these functions themselves don't need broadcasting semantics, i.e. they are lower-level functions.
+
+* dot
+* ger
+
 ## Fused BLAS functions
 
 ## LAPACK functions
@@ -142,7 +150,7 @@ These are:
 * gesv
 * inverse
 * orgqr
-*ormqr
+* ormqr
 * potrf
 * potri
 * potrs
