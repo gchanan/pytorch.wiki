@@ -285,5 +285,5 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | ------------- | ------- | ---------------------- |-------------------------- |
 | pointwise     | same behavior as numpy   | no | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
 | matmul        | same behavior as numpy | yes |in progress                                             |
-| BLAS          | add broadcasts for fused functions   | yes | in progress                                             |
-| LAPACK        | gesv splits into gesv and gesv1   | yes | not started                                             |
+| BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | in progress                                             |
+| LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | not started                                             |
