@@ -87,7 +87,7 @@ Note that this is essentially broadcasting and batching combined, i.e. PyTorch o
 ```
 >>> a=torch.from_numpy(a_np)
 >>> b=torch.from_numpy(b_np)
->>> c=torch.bmm(a.expand(5,2,5,7).contiguous().view(10,5,7),b.view(10,7,3)).view(5,2,5,3)
+>>> c=torch.bmm(a.expand(5,2,5,7).contiguous().view(5*2,5,7),b.view(5*2,7,3)).view(5,2,5,3)
 >>> (c-torch.from_numpy(c_np)).abs().max()
 8.881784197001252e-16
 ```
