@@ -2,6 +2,8 @@ I've looked into what numpy describes as "[broadcasting](https://docs.scipy.org/
 * broadcasting (as defined in above link)
 * batching
 
+The rest of this document will describe for each function type how broadcasting and/or batching should be implemented.
+
 ## Pointwise functions
 
 ###  Pointwise two-tensor-operand math functions:
