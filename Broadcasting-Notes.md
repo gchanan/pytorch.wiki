@@ -7,30 +7,40 @@ The rest of this document will describe for each class of function how broadcast
 ## Pointwise functions
 
 ###  Pointwise two tensor operand math functions:
+These functions are:
 
-For the out-of-place functions, these follow normal numpy-style broadcast semantics.  In-place functions follow the same rules with the restriction that the resulting tensor cannot change size (this is the same as numpy, although I couldn't find numpy documentation to this effect).  These functions are:
-* add
-* atan2
-* div
-* fmod
-* lerp
-* mul
-* pow
-* remainder
-* dist
-* sub (tensor only, no torch.)
+| torch function |
+| -------------- |
+| add            |
+| atan2          |
+| div            |
+| fmod           |
+| lerp           |
+| mul            |
+| pow            |
+| remainder      |
+| dist           |
+| sub            |
+
+For the out-of-place functions, these follow normal numpy-style broadcast semantics.
+
+In-place functions follow the same rules with the restriction that the resulting tensor cannot change size. Note that this is the same behavior numpy, although I couldn't find numpy documentation to this effect.
 
 ###  Pointwise two tensor operand comparison functions:
 
-Same semantics as the math functions.  These are:
-* eq
-* ge
-* gt
-* le
-* lt
-* max
-* min
-* ne
+These functions are are:
+| torch function |
+| -------------- |
+| eq             |
+| ge             |
+| gt             |
+| le             |
+| lt             |
+| max            |
+| min            |
+| ne             |
+
+The broadcasting behavior of these functions is the same as the pointwise math functions.
 
 ### Pointwise three tensor operand math functions:
 
