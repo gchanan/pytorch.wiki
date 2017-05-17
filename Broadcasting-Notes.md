@@ -170,7 +170,7 @@ Putting these all together:
 
 | Function      | A.shape       | B.shape | unfused equivalent      | unfused size        | broadcast of C |
 | -------------:| ------------- | ------- | ----------------------- | --------------------- | -------------- |
-| addmm(C,A,B)  | (n,m)         |(m,p)    | add(C, mm(A,B))         | add(C, (n,m))         | (n,m)          |
+| addmm(C,A,B)  | (n,m)         |(m,p)    | add(C, mm(A,B))         | add(C, (n,m))         | (n,p)          |
 | addmv(C,A,B)  | (n,m)         |(m)      | add(C, mv(A,B))         | add(C, (n))           | (n)            |
 | addr(C,A,B)   | (n)           |(m)      | add(C, ger(A,B))        | add(C, (n,m))         | (n,m)          |
 | baddbmm(C,A,B)| (b,n,m)       |(b,m,p)  | add(C, bmm(A,B))        | add(C, (b,n,p)        | (b,n,p)        |
