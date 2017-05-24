@@ -297,10 +297,15 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | masked_fill | nothing direct, [numpy.full](https://docs.scipy.org/doc/numpy/reference/generated/numpy.full.html) is closest| yes, for consistency with masked_copy |
 | map_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
 | map2_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
-| index_add_ | |
-| index_copy_ | |
+| index_add_ | No equivalent | No, see Index example |
+| index_copy_ | No equivalent | No, see Index example |
 | scatter | |
 
+Index example:
+```
+torch.zeros(5,4).index_copy_(0, torch.LongTensor([0,2,1]), torch.arange(1,13).view(3,4))
+i.e. tensor and source don't need to match.
+```
 ## Current Status/Summary
 
 | Type          | Summary | Backwards Compatibile? | Status                                             |
