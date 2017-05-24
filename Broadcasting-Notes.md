@@ -279,6 +279,16 @@ Note that this isn't ideal, because in the case where B is 1-dimensional, the sh
 
 The alternative, preferring consistency over backwards compatibility, is to change the output shape in the 1-dimensional B case to (m) [from (m,1)] (and for `gels`) as well.
 
+## Indexing, Slicing, Joining, Mutating Ops
+
+| torch function    | numpy/scipy equivalent | supports broadcasting |
+| ----------------- | ---------------------- | --------------------- |
+| cat               | [numpy.concatenate](https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html) | no |
+| gather            | [] []                  | ?                     |
+| index_select      |  |  |
+| masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
+
+
 ## Current Status/Summary
 
 | Type          | Summary | Backwards Compatibile? | Status                                             |
