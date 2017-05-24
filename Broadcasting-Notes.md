@@ -288,6 +288,18 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
+## Uncategorized tensor functions
+
+| torch function    | numpy/scipy equivalent | supports broadcasting |
+| ----------------- | ---------------------- | --------------------- |
+| copy_               | [numpy.copyto](https://docs.scipy.org/doc/numpy/reference/generated/numpy.copyto.html) | yes |
+| masked_copy | |
+| masked_fill | |
+| map_ | |
+| map2_ | |
+| index_add_ | |
+| index_copy_ | |
+| scatter | |
 
 ## Current Status/Summary
 
