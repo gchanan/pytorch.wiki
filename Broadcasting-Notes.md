@@ -293,8 +293,8 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | torch function    | numpy/scipy equivalent | supports broadcasting |
 | ----------------- | ---------------------- | --------------------- |
 | copy_               | [numpy.copyto](https://docs.scipy.org/doc/numpy/reference/generated/numpy.copyto.html) | yes |
-| masked_copy | |
-| masked_fill | |
+| masked_copy | [numpy.copyto](https://docs.scipy.org/doc/numpy/reference/generated/numpy.copyto.html)| yes |
+| masked_fill | nothing direct, [numpy.full](https://docs.scipy.org/doc/numpy/reference/generated/numpy.full.html) is closest| yes, for consistency with masked_copy |
 | map_ | |
 | map2_ | |
 | index_add_ | |
