@@ -295,8 +295,8 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | copy_               | [numpy.copyto](https://docs.scipy.org/doc/numpy/reference/generated/numpy.copyto.html) | yes |
 | masked_copy | [numpy.copyto](https://docs.scipy.org/doc/numpy/reference/generated/numpy.copyto.html)| yes |
 | masked_fill | nothing direct, [numpy.full](https://docs.scipy.org/doc/numpy/reference/generated/numpy.full.html) is closest| yes, for consistency with masked_copy |
-| map_ | |
-| map2_ | |
+| map_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
+| map2_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
 | index_add_ | |
 | index_copy_ | |
 | scatter | |
