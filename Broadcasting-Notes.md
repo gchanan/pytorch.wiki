@@ -284,8 +284,8 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | torch function    | numpy/scipy equivalent | supports broadcasting |
 | ----------------- | ---------------------- | --------------------- |
 | cat               | [numpy.concatenate](https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html) | no |
-| gather            | [] []                  | ?                     |
-| index_select      |  |  |
+| gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose)                  | ?                     |
+| index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
 
