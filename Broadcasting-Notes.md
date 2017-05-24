@@ -284,10 +284,24 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | torch function    | numpy/scipy equivalent | supports broadcasting |
 | ----------------- | ---------------------- | --------------------- |
 | cat               | [numpy.concatenate](https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html) | no |
-| gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose)                  | ?                     |
+| gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose) | yes, although numpy.choose only supports dim=0. |
 | index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
+Gather explanation:
+If we have tensor shape (x_0,x_1,...,x_n), dim=i,  we want to expand index to (x0,x1,...x_i-1,f_i(index),x_i+1, .. x_n) where f_i(index) is the i-th dimensionality of the index tensor.  There are three cases to consider:
+
+| Case | Solution |
+| ---- | -------- |
+| i > index.dim() | expand as above, with f_i(index) == 1 and squeeze i, i.e. see * |
+  i <= index.dim() < n | Note this doesn't come up for numpy.  Specific example: tensor.size() == (3,5,7), index.size() == (5,7) -- do we expand like (5,1,7) or (1,5,7)?  Following the rule of prepend 1s, should be (1,5,7) -> (3,5,7) |
+index.dim() == n | expand as above, with f_i(index) == index.size()[i] |
+
+*:
+```
+>>> np.array_equal(np.choose(np.broadcast_to(np.zeros(4), (1,3,4)).astype('int64'),x).reshape(3,4), np.choose(np.zeros(4).astype('int64'),x))
+True
+```
 ## Uncategorized tensor functions
 
 | torch function    | numpy/scipy equivalent | supports broadcasting |
