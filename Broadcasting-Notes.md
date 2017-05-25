@@ -336,4 +336,4 @@ i.e. tensor and source don't need to match.
 | BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | in progress    |
 | LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | no plans currently   |
 | Indexing, Slicing, Joining, Mutating Ops | `gather`, `scatter` should broadcast according to the (complex) rules above | ? | no plans currently |
-| Uncategorized tensor functions | copy, etc. | ? | in progress |
+| Uncategorized tensor functions | copy, etc. | no | in progress |
