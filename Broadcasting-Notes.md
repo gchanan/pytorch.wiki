@@ -324,7 +324,7 @@ i.e. tensor and source don't need to match.
 Scatter rules:
 If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must be an (x_0, x_1, ..., i_j, ..., x_n) tensor and source must be an (x_0, x_1, ..., s_j, ..., x_n) tensor and i_j must be <= s_j (THC currently enforces that these are equal).  So, following the gather rules we have:
 - out is guaranteed to be defined because this is an in-place call
-- If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ... d_i, ..., x_n).
+- If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ..., d_i, ..., x_n).
 - If neither index nor source have at least i dimensions, ...
 
 ## Current Status/Summary
@@ -333,5 +333,6 @@ If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must
 | ------------- | ------- | ---------------------- |-------------------------- |
 | pointwise     | same behavior as numpy   | no | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
 | matmul        | same behavior as numpy | yes |in progress                                             |
-| BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | in progress                                             |
-| LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | not started                                             |
+| BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | in progress    |
+| LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | no plans currently   |
+| Indexing, Slicing, Joining, Mutating Ops | `gather` should broadcast according to the (complex) rules above | ? | no plans currently |
