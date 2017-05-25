@@ -313,13 +313,16 @@ True
 | map2_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
 | index_add_ | No equivalent | No, see Index example |
 | index_copy_ | No equivalent | No, see Index example |
-| scatter | |
+| scatter | No equivalent | Yes, for consistency with gather |
 
 Index example:
 ```
 torch.zeros(5,4).index_copy_(0, torch.LongTensor([0,2,1]), torch.arange(1,13).view(3,4))
 i.e. tensor and source don't need to match.
 ```
+
+Scatter rules:
+
 ## Current Status/Summary
 
 | Type          | Summary | Backwards Compatibile? | Status                                             |
