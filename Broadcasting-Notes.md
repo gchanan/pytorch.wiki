@@ -285,6 +285,7 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | ----------------- | ---------------------- | --------------------- |
 | cat               | [numpy.concatenate](https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html) | no |
 | gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose) | yes, although numpy.choose only supports dim=0. |
+| scatter | No equivalent | Yes, for consistency with gather |
 | index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
@@ -296,6 +297,12 @@ If we have tensor shape (x_0,x_1,...,x_n), dim=i,  we want to expand index to (x
 | i > index.dim() | expand as above, with f_i(index) == 1 and squeeze i, i.e. see * |
   i <= index.dim() < n | Note this doesn't come up for numpy.  Specific example: tensor.size() == (3,5,7), index.size() == (5,7) -- do we expand like (5,1,7) or (1,5,7)?  Following the rule of prepend 1s, should be (1,5,7) -> (3,5,7) |
 index.dim() == n | expand as above, with f_i(index) == index.size()[i] |
+
+Scatter rules:
+If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must be an (x_0, x_1, ..., i_j, ..., x_n) tensor and source must be an (x_0, x_1, ..., s_j, ..., x_n) tensor and i_j must be <= s_j (THC currently enforces that these are equal).  So, following the gather rules we have:
+- out is guaranteed to be defined because this is an in-place call
+- If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ..., d_i, ..., x_n).
+- If neither index nor source have at least i dimensions, ...
 
 *:
 ```
@@ -313,19 +320,12 @@ True
 | map2_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
 | index_add_ | No equivalent | No, see Index example |
 | index_copy_ | No equivalent | No, see Index example |
-| scatter | No equivalent | Yes, for consistency with gather |
 
 Index example:
 ```
 torch.zeros(5,4).index_copy_(0, torch.LongTensor([0,2,1]), torch.arange(1,13).view(3,4))
 i.e. tensor and source don't need to match.
 ```
-
-Scatter rules:
-If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must be an (x_0, x_1, ..., i_j, ..., x_n) tensor and source must be an (x_0, x_1, ..., s_j, ..., x_n) tensor and i_j must be <= s_j (THC currently enforces that these are equal).  So, following the gather rules we have:
-- out is guaranteed to be defined because this is an in-place call
-- If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ..., d_i, ..., x_n).
-- If neither index nor source have at least i dimensions, ...
 
 ## Current Status/Summary
 
@@ -335,4 +335,5 @@ If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must
 | matmul        | same behavior as numpy | yes |in progress                                             |
 | BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | in progress    |
 | LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | no plans currently   |
-| Indexing, Slicing, Joining, Mutating Ops | `gather` should broadcast according to the (complex) rules above | ? | no plans currently |
+| Indexing, Slicing, Joining, Mutating Ops | `gather`, `scatter` should broadcast according to the (complex) rules above | ? | no plans currently |
+| Uncategorized tensor functions | copy, etc. | ? | in progress |
