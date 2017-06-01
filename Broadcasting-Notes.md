@@ -166,16 +166,15 @@ Let e(i, j) be the expansion of i with j, e(i, j, k) be the expansion of i with 
 Then a + (b * c) = e(a, e(b,c) * e(c,b)) + e(e(b,c)    * e(c,b), a)
                  = e(a, e(b,c))          + e(e(b,c)    * e(c,b), a)    (only size matters for second param)
                  = e(a,b,c)              + e(e(b,c)    * e(c,b), a)    (by associativity of max in expand)
-                 = e(a,b,c)              + e(e(b,c),a) * e(e(c,b),a)   (see L1)
-                 = e(a,b,c)              + e(b,c,a)    * e(c,b,a)      (as above)
+                 = e(a,b,c)              + e(e(b,c),a) * e(e(c,b), a)  (see L1)
+                 = e(a,b,c)              + e(b,c,a)    * e(c,b,a)      (associativity, as above)
 which is a + b * c all expanded together
-
-L1: Show e(i * j, a) = e(i,a) * e(j,a) where i,j have same size
-Consider any index _{ s_0, ..., s_n}
-e(i * j, a) = (i*j)_{f(s_0), ...,f(s_n)} where f is the expansion of that dimension with a
-            = i_{f(s_0), ..., f(s_n)} * j_{f(s_0), ..., f(s_n)} by definition of pointwise operator
-            = e(i,a) * e(j,a)
 ```
+L1: Show e(i * j, a) = e(i,a) * e(j,a) where i,j have same size.<br>
+Consider any point (s<sub>0</sub>, s<sub>1</sub>, ..., s<sub>n-1</sub>):<br>
+e(i * j, a)<sub>(s<sub>0</sub>, s<sub>1</sub>, ..., s<sub>n-1</sub>)</sub> =<br> (i*j)<sub>(f(s<sub>0</sub>), f(s<sub>1</sub>)...,f(s<sub>n-1</sub>))</sub> where f is the expansion of that dimension with _a_<br>
+            = i<sub>(f(s<sub>0</sub>), f(s<sub>1</sub>)...,f(s<sub>n-1</sub>))</sub> * j<sub>(f(s<sub>0</sub>), f(s<sub>1</sub>)...,f(s<sub>n-1</sub>))</sub> by definition of pointwise operator<br>
+            = e(i,a) * e(j,a)
 
 ### A note on backwards incompatibility for pointwise functions and keepdims for reduction functions:
 
