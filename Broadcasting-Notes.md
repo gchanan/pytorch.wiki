@@ -187,7 +187,7 @@ diff = torch.sum( (input_mean - running_mean).abs() )
 ```
 With broadcasting and keepdim=False, the sum is over 4 elements, as desired.  With broadcasting and keepdim=True, the sum is over 4*4 elements.
 
-The functions that behave this way are:
+The functions that have deprecated pointwise fallback is:
 * pow
 * add
 * sub
