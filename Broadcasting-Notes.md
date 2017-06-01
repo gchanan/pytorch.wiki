@@ -393,25 +393,20 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
 ### Gather explanation:
-If we have tensor shape (x<sub>0</sub>,x<sub>1</sub>,...,x<sub>i</sub>,...,x<sub>n</sub>), dim=i,  we want to expand index to (x<sub>0</sub>,x<sub>1</sub>,...x<sub>i-1</sub>,f<sub>i(index)</sub>,x<sub>i+1</sub>, .. x<sub>n</sub>) where f<sub>i(index)</sub> is the i-th dimensionality of the index tensor.  There are three cases to consider:
+If we have tensor shape (x<sub>0</sub>,x<sub>1</sub>,...,x<sub>i</sub>,...,x<sub>n</sub>), dim=i,  we want to expand index to (x<sub>0</sub>,x<sub>1</sub>,...x<sub>i-1</sub>,e<sub>index</sub>(i),x<sub>i+1</sub>, .. x<sub>n</sub>) where e<sub>index</sub>(i) is the i-th dimensionality of the (possibly expanded) index tensor.  There are three cases to consider:
 
 | Case | Solution |
 | ---- | -------- |
-| i > index.dim() | expand as above, with f_i(index) == 1 and squeeze i, i.e. see * |
-  i <= index.dim() < n | Note this doesn't come up for numpy.  Specific example: tensor.size() == (3,5,7), index.size() == (5,7) -- do we expand like (5,1,7) or (1,5,7)?  Following the rule of prepend 1s, should be (1,5,7) -> (3,5,7) |
-index.dim() == n | expand as above, with f_i(index) == index.size()[i] |
+| i > index.dim() | expand as above, with e<sub>index</sub>(i) == 1 and squeeze i: <br>```>>> x=np.random.randn(7,3,4)```<br>```>>> y=np.zeros((1,3,4)).astype('int64')```<br>```>>> z=np.zeros(4).astype('int64')```<br>``` >>> np.array_equal(np.choose(y,x).squeeze(0), np.choose(z,x))```<br>```True``` |
+| i <= index.dim() < n | Note this doesn't come up for numpy.  Specific example: tensor.size() == (3,5,7), index.size() == (5,7) -- do we expand like (5,1,7) or (1,5,7)?  Following the rule of prepend 1s, should be (1,5,7) -> (3,5,7) |
+index.dim() == n | expand as above, with e<sub>index</sub>(i) == index.size()[i] |
 
-Scatter rules:
+### Scatter explanation:
 If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must be an (x_0, x_1, ..., i_j, ..., x_n) tensor and source must be an (x_0, x_1, ..., s_j, ..., x_n) tensor and i_j must be <= s_j (THC currently enforces that these are equal).  So, following the gather rules we have:
 - out is guaranteed to be defined because this is an in-place call
 - If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ..., d_i, ..., x_n).  Note that this already violates the scatter rule that "rows" have unique values.
 - If neither index nor source have at least i dimensions, the i-th dimension is not defined under broadcast rules and from above, we already violate the scatter rule that "rows" have unique values, so it shouldn't actually matter what we do.
 
-*:
-```
->>> np.array_equal(np.choose(np.broadcast_to(np.zeros(4), (1,3,4)).astype('int64'),x).reshape(3,4), np.choose(np.zeros(4).astype('int64'),x))
-True
-```
 ## Uncategorized tensor functions
 
 | torch function    | numpy/scipy equivalent | supports broadcasting |
@@ -440,3 +435,5 @@ i.e. tensor and source don't need to match.
 | LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | no plans currently   |
 | Indexing, Slicing, Joining, Mutating Ops | `gather`, `scatter` should broadcast according to the (complex) rules above | ? | no plans currently |
 | Uncategorized tensor functions | copy, etc. | no | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
+***
+``
