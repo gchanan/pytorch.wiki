@@ -392,8 +392,8 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
 
-Gather explanation:
-If we have tensor shape (x_0,x_1,...,x_n), dim=i,  we want to expand index to (x0,x1,...x_i-1,f_i(index),x_i+1, .. x_n) where f_i(index) is the i-th dimensionality of the index tensor.  There are three cases to consider:
+### Gather explanation:
+If we have tensor shape (x<sub>0</sub>,x<sub>1</sub>,...,x<sub>i</sub>,...,x<sub>n</sub>), dim=i,  we want to expand index to (x<sub>0</sub>,x<sub>1</sub>,...x<sub>i-1</sub>,f<sub>i(index)</sub>,x<sub>i+1</sub>, .. x<sub>n</sub>) where f<sub>i(index)</sub> is the i-th dimensionality of the index tensor.  There are three cases to consider:
 
 | Case | Solution |
 | ---- | -------- |
