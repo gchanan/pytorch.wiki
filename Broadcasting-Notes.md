@@ -102,7 +102,7 @@ In order to help identify cases in your code where backwards incompatibilities i
 you may set `torch.utils.backcompat.broadcast.warning.enabled` to `True`, which will generate a python warning
 in such cases.
 
-For Example::
+For Example:
 
     >>> torch.utils.backcompat.broadcast.warning.enabled=True
     >>> torch.add(torch.ones(4,1), torch.ones(4))
