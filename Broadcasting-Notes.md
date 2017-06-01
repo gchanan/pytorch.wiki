@@ -176,15 +176,7 @@ e(i * j, a) = (i*j)_{f(s_0), ...,f(s_n)} where f is the expansion of that dimens
             = e(i,a) * e(j,a)
 ```
 
-### A note on backwards incompatibility for pointwise functions:
-
-Some torch functions previously allowed relaxed pointwise shape requirements: as long as the number of elements were equal the arguments were accepted and the pointwise operation behaved as if the tensors were 1-d (the resulting tensor is the same shape as the first argument).
-
-I implemented the following fallback procedure, which prefers broadcasting:
-1) check if the arguments are broadcastable, if they are, broadcast and run the function
-2) if the arguments are not broadcastable, but the number of elements are equal, fall back to previous 1-d behavior.
-
-Note that this is fallback procedure is not backwards compatible in the case where the arguments are broadcastable and also have the same number of elements.  For example, consider adding shape (1,4) and (4,1) tensors together.  Previously, this would result in a (1,4) tensor, but with broadcasting semantics it now results in a (4,4) tensor.  It is often obvious where in code the behavior changed because subsequent calls fail due to size mismatches, but this isn't always the case (e.g. imagine taking the sum over the resulting tensor (which represents an error), which now has 4 times as many non-negative elements).
+### A note on backwards incompatibility for pointwise functions and keepdims for reduction functions:
 
 Also note that the combination of changing to broadcasting semantics and changing the keepdims default to False on reductions can cause some calculations to "just work" when either change introduced independently would cause them to fail.  For example:
 ```
