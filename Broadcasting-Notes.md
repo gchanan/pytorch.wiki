@@ -2,7 +2,7 @@
 
 I wrote this document as my notes for implementing broadcasting in PyTorch, so it is likely unclear to another reader in a number of places.  This document is intended to describe how broadcasting works in PyTorch, how I decided individual PyTorch functions should implement broadcasting, and a comparison to NumPy's broadcasting semantics.
 
-## PyTorch broadcasting semantics:
+## PyTorch broadcasting semantics
 
 Many PyTorch operations support Broadcasting Semantics.
 
