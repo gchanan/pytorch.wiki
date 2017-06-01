@@ -387,7 +387,7 @@ The alternative, preferring consistency over backwards compatibility, is to chan
 | torch function    | numpy/scipy equivalent | supports broadcasting |
 | ----------------- | ---------------------- | --------------------- |
 | cat               | [numpy.concatenate](https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html) | no |
-| gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose) | yes, although numpy.choose only supports dim=0. |
+| gather            | [numpy.choose](https://docs.scipy.org/doc/numpy/reference/generated/numpy.choose.html#numpy.choose) | yes, although numpy.choose only supports the equivalent of torch.gather with dim=0. |
 | scatter | No equivalent | Yes, for consistency with gather |
 | index_select      |  [numpy.take](https://docs.scipy.org/doc/numpy/reference/generated/numpy.take.html)| no |
 | masked_select     | [Indexing#boolean-or-mask-index-arrays](https://docs.scipy.org/doc/numpy/user/basics.indexing.html#boolean-or-mask-index-arrays) | no, see advanced indexing |
