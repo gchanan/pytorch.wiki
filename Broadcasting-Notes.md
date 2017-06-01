@@ -418,14 +418,8 @@ Given the complexity and ambiguity here, I'm punting on implementing this for no
 | masked_fill | nothing direct, [numpy.full](https://docs.scipy.org/doc/numpy/reference/generated/numpy.full.html) is closest| yes, for consistency with masked_copy |
 | map_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
 | map2_ | [numpy.vectorize](https://docs.scipy.org/doc/numpy/reference/generated/numpy.vectorize.html) | yes |
-| index_add_ | No equivalent | No, see Index example |
-| index_copy_ | No equivalent | No, see Index example |
-
-Index example:
-```
-torch.zeros(5,4).index_copy_(0, torch.LongTensor([0,2,1]), torch.arange(1,13).view(3,4))
-i.e. tensor and source don't need to match.
-```
+| index_add_ | No equivalent | No, e.g.:<br>```x=torch.arange(1,7).view(2,3)```<br>```torch.zeros(3,3).index_add_(0, torch.LongTensor([1,0]), x)```<br>``` 4  5  6```<br>``` 1  2  3```<br>``` 0  0  0```<br>```[torch.FloatTensor of size 3x3]```<br> |
+| index_copy_ | No equivalent | No, e.g.: <br>```x=torch.arange(1,7).view(2,3)```<br>```torch.zeros(3,3).index_copy_(0, torch.LongTensor([1,0]), x)```<br>``` 4  5  6```<br>``` 1  2  3```<br>``` 0  0  0```<br>```[torch.FloatTensor of size 3x3]```<br> |
 
 ## Current Status/Summary
 
