@@ -133,9 +133,7 @@ The rest of this document will describe for each class of function how broadcast
 | dist           |
 | sub            |
 
-For the out-of-place functions, these follow normal numpy-style broadcast semantics.  Batching semantics don't apply, since the operations are pointwise.
-
-In-place functions follow the same rules with the additional restriction that the resulting tensor cannot change size. Note that this is the same behavior as numpy, although I couldn't find numpy documentation to this effect.
+In-place functions follow the same rules with the additional restriction that the resulting tensor cannot change size. Note that this is the same behavior as numpy, although I couldn't find numpy documentation to this effect.  Numpy in general does not allow output parameters (parameters passed in as out,output) to change size (torch in general automatically resizes) and functions where the size is not known apriori (e.g. [numpy.nonzero](https://docs.scipy.org/doc/numpy/reference/generated/numpy.nonzero.html) do not support output parameters).
 
 ###  Pointwise two tensor operand comparison functions:
 | torch function |
