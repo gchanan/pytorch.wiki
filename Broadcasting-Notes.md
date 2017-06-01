@@ -163,10 +163,11 @@ For out-of-place, the behavior should be equivalent to breaking up the operation
 consider addcmul, under expansion we want: a + (b * c) = (a + b * c) [all expanded together]
 Let e(i, j) be the expansion of i with j, e(i, j, k) be the expansion of i with j,k
 
-Then a + (b * c) = e(a, e(b,c) * e(c,b)) + e(e(b,c)   * e(c,b), a)
-                 = e(a, e(b,c))          + e(e(b,c)   * e(c,b), a)    (only size matters for second param)
-                 = e(a,b,c)              + e(e(b,c)   * e(c,b), a)    (by associativity of max in expand)
-                 = e(a,b,c)              + e(b,c,a)   * e(c,b,a)      (see L1)
+Then a + (b * c) = e(a, e(b,c) * e(c,b)) + e(e(b,c)    * e(c,b), a)
+                 = e(a, e(b,c))          + e(e(b,c)    * e(c,b), a)    (only size matters for second param)
+                 = e(a,b,c)              + e(e(b,c)    * e(c,b), a)    (by associativity of max in expand)
+                 = e(a,b,c)              + e(e(b,c),a) * e(e(c,b),a)   (see L1)
+                 = e(a,b,c)              + e(b,c,a)    * e(c,b,a)      (as above)
 which is a + b * c all expanded together
 
 L1: Show e(i * j, a) = e(i,a) * e(j,a) where i,j have same size
