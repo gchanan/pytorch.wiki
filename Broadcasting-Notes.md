@@ -402,10 +402,12 @@ If we have tensor shape (x<sub>0</sub>,x<sub>1</sub>,...,x<sub>i</sub>,...,x<sub
 index.dim() == n | expand as above, with e<sub>index</sub>(i) == index.size()[i] |
 
 ### Scatter explanation:
-If out is an (x_0, x_1, ..., x_j, ..., x_n) tensor and dim == j, then index must be an (x_0, x_1, ..., i_j, ..., x_n) tensor and source must be an (x_0, x_1, ..., s_j, ..., x_n) tensor and i_j must be <= s_j (THC currently enforces that these are equal).  So, following the gather rules we have:
+If out is an (x<sub>0</sub>, x<sub>1</sub>, ..., x<sub>j</sub>, ..., x<sub>n</sub>) tensor and dim == j, then index must be an (x<sub>0</sub>, x<sub>1</sub>, ..., i<sub>j</sub>, ..., x<sub>n</sub>) tensor and source must be an (x<sub>0</sub>, x<sub>1</sub>, ..., s<sub>j</sub>, ..., x<sub>n</sub>) tensor and i<sub>j</sub> must be <= s<sub>j</sub> (THC currently enforces that these are equal).  So, following the gather rules we have:
 - out is guaranteed to be defined because this is an in-place call
-- If either index or source have at least i dimensions, and the i_th dimension is d_i (let's assume they are equal like in THC), we broadcast them to (x_0, x_1, ..., d_i, ..., x_n).  Note that this already violates the scatter rule that "rows" have unique values.
+- If either index or source have at least i dimensions, and the i-th dimension is d<sub>i</sub> (let's assume they are equal like in THC), we broadcast them to (x<sub>0</sub>, x<sub>1</sub>, ..., d<sub>i</sub>, ..., x<sub>n</sub>).  Note that if d != 1 this already violates the scatter rule that "rows" (axes) have unique values.
 - If neither index nor source have at least i dimensions, the i-th dimension is not defined under broadcast rules and from above, we already violate the scatter rule that "rows" have unique values, so it shouldn't actually matter what we do.
+
+Given the complexity and ambiguity here, I'm punting on implementing this for now.
 
 ## Uncategorized tensor functions
 
