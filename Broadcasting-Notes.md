@@ -449,4 +449,4 @@ i.e. tensor and source don't need to match.
 | BLAS          | `add` broadcasts for fused functions, e.g. `addmm`   | yes | [PR#1563](https://github.com/pytorch/pytorch/pull/1563)    |
 | LAPACK        | `gesv` splits into `gesv` and `gesv1`   | yes | no plans currently   |
 | Indexing, Slicing, Joining, Mutating Ops | `gather`, `scatter` should broadcast according to the (complex) rules above | ? | no plans currently |
-| Uncategorized tensor functions | copy, etc. | no | in progress |
+| Uncategorized tensor functions | copy, etc. | no | [PR#1563](https://github.com/pytorch/pytorch/pull/1563) |
