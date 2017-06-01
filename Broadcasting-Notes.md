@@ -67,8 +67,7 @@ For Example:
     >>> (x+y).size()
     RuntimeError: The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 1
 
-In-place semantics
------------------
+### In-place semantics
 One complication is that in-place operations do not allow the in-place tensor to change shape
 as a result of the broadcast.
 
@@ -85,8 +84,7 @@ For Example::
     >>> (x.add_(y)).size()
     RuntimeError: The expanded size of the tensor (1) must match the existing size (7) at non-singleton dimension 2.
 
-Backwards compatibility
-----------------------
+### Backwards compatibility
 Prior versions of PyTorch allowed certain pointwise functions to execute on tensors with different shapes,
 as long as the number of elements in each tensor was equal.  The pointwise operation would then be carried
 out by viewing each tensor as 1-dimensional.  PyTorch now supports broadcasting and the "1-dimensional"
