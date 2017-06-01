@@ -71,7 +71,7 @@ For Example:
 One complication is that in-place operations do not allow the in-place tensor to change shape
 as a result of the broadcast.
 
-For Example::
+For Example:
 
     >>> x=torch.FloatTensor(5,3,4,1)
     >>> y=torch.FloatTensor(3,1,1)
@@ -93,7 +93,7 @@ not broadcastable, but have the same number of elements.
 
 Note that the introduction of broadcasting can cause backwards incompatible changes in the case where
 two tensors do not have the same shape, but are broadcastable and have the same number of elements.
-For Example::
+For Example:
 
     >>> torch.add(torch.ones(4,1), torch.randn(4))
     
