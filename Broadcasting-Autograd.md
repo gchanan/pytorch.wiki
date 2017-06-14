@@ -3,13 +3,13 @@
 | copy      | doesn't exist in autograd | N/A |
 | apply     | doesn't exist in autograd | N/A |
 | apply2    | doesn't exist in autograd | N/A |
-| lt        | ? | yes |
+| lt        | ? | done |
 | lt_       | doesn't exist in autograd | N/A |
-| gt | ? | yes |
+| gt | ? | done |
 | gt_ | doesn't exist in autograd | N/A |
-| le | ? | yes |
+| le | ? | done |
 | le_ | doesn't exist in autograd | N/A |
-| ge | ? | yes |
+| ge | ? | done |
 | ge_ | doesn't exist in autograd | N/A |
 | eq | | |
 | ne | | |
@@ -25,10 +25,10 @@
 | pow_ | doesn't exist in autograd | N/A |
 | lerp | | |
 | lerp_ | doesn't exist in autograd | N/A |
-| add | yes |  yes |
-| add_ | yes | yes |
-| sub | yes | yes |
-| sub_ | yes | yes |
+| add | done |  yes |
+| add_ | done | yes |
+| sub | done | yes |
+| sub_ | done | yes |
 | mul      | done | yes|
 | mul_ | only supports scalar multiplication | N/A |
 | div | done | yes |
@@ -42,7 +42,7 @@
 | addr | | |
 | addbmm | | |
 | baddbmm | | |
-| addcmul | | |
-| addcmul_ | | |
-| addcdiv | | |
-| addcdiv_ | | |
+| addcmul | done | yes |
+| addcmul_ | done | yes |
+| addcdiv | done | yes |
+| addcdiv_ | done | yes |
