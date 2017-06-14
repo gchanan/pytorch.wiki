@@ -25,10 +25,10 @@
 | pow_ | doesn't exist in autograd | N/A |
 | lerp | | |
 | lerp_ | doesn't exist in autograd | N/A |
-| add | | |
-| add_ | | |
-| sub | | |
-| sub_ | | |
+| add | yes |  yes |
+| add_ | yes | yes |
+| sub | yes | yes |
+| sub_ | yes | yes |
 | mul      | done | yes|
 | mul_ | only supports scalar multiplication | N/A |
 | div | done | yes |
