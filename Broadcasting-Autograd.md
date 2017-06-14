@@ -1,48 +1,48 @@
-| Function        | Status           |
-| ------------- | ------------- |
-| copy      | doesn't exist in autograd |
-| apply     | doesn't exist in autograd |
-| apply2    | doesn't exist in autograd |
-| lt        | ? |
-| lt_       | doesn't exist in autograd |
-| gt | ? |
-| gt_ | doesn't exist in autograd |
-| le | ? |
-| le_ | doesn't exist in autograd |
-| ge | |
-| ge_ | doesn't exist in autograd |
-| eq | |
-| ne | |
-| ne_ | doesn't exist in autograd |
-| min | |
-| max | |
-| masked_fill | |
-| masked_copy_ | |
-| dist          | |
-| atan2 | |
-| atan2_ | doesn't exist in autograd |
-| pow | |
-| pow_ | doesn't exist in autograd |
-| lerp | |
-| lerp_ | doesn't exist in autograd |
-| add | |
-| add_ | |
-| sub | |
-| sub_ | |
-| mul      | done |
-| mul_ | only supports scalar multiplication |
-| div | done |
-| div_ | ? |
-| fmod | |
-| fmod_ | doesn't exist in autograd |
-| remainder | |
-| remainder_ | doesn't exist in autograd |
-| addmm | |
-| addmv | |
-| addr | |
-| addbmm | |
-| baddbmm | |
-| addcmul | |
-| addcmul_ | |
-| addcdiv | | 
-| addcdiv_ | |
+| Function        | Status      | Has fallback |
+| ------------- | ------------- | ------------ |
+| copy      | doesn't exist in autograd | N/A |
+| apply     | doesn't exist in autograd | N/A |
+| apply2    | doesn't exist in autograd | N/A |
+| lt        | ? | yes |
+| lt_       | doesn't exist in autograd | N/A |
+| gt | ? | yes |
+| gt_ | doesn't exist in autograd | N/A |
+| le | ? | yes |
+| le_ | doesn't exist in autograd | N/A |
+| ge | ? | yes |
+| ge_ | doesn't exist in autograd | N/A |
+| eq | | |
+| ne | | |
+| ne_ | doesn't exist in autograd | |
+| min | | |
+| max | | |
+| masked_fill | | |
+| masked_copy_ | | |
+| dist          | | |
+| atan2 | | |
+| atan2_ | doesn't exist in autograd | N/A |
+| pow | | |
+| pow_ | doesn't exist in autograd | N/A |
+| lerp | | |
+| lerp_ | doesn't exist in autograd | N/A |
+| add | | |
+| add_ | | |
+| sub | | |
+| sub_ | | |
+| mul      | done | yes|
+| mul_ | only supports scalar multiplication | N/A |
+| div | done | yes |
+| div_ | ? | |
+| fmod | | |
+| fmod_ | doesn't exist in autograd | N/A |
+| remainder | | |
+| remainder_ | doesn't exist in autograd | N/A |
+| addmm | | |
+| addmv | | |
+| addr | | |
+| addbmm | | |
+| baddbmm | | |
+| addcmul | | |
+| addcmul_ | | |
+| addcdiv | | |
+| addcdiv_ | | |
