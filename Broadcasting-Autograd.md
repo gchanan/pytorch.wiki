@@ -32,7 +32,7 @@
 | mul      | done | yes|
 | mul_ | only supports scalar multiplication | N/A |
 | div | done | yes |
-| div_ | ? | |
+| div_ | only supports scalar multiplicatio | |
 | fmod | | |
 | fmod_ | doesn't exist in autograd | N/A |
 | remainder | | |
