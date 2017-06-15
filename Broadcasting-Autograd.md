@@ -17,7 +17,7 @@
 | min | done | yes |
 | max | done | yes |
 | masked_fill | done | yes |
-| masked_copy_ | | |
+| masked_scatter_ | | |
 | dist          | done | yes |
 | atan2 | doesn't exist in autograd | N/A |
 | atan2_ | doesn't exist in autograd | N/A |
