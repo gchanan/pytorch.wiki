@@ -39,7 +39,7 @@
 | remainder_ | doesn't exist in autograd | N/A |
 | addmm | | |
 | addmv | | |
-| addr | | |
+| addr | done | no |
 | addbmm | | |
 | baddbmm | | |
 | addcmul | done | yes |
