@@ -13,7 +13,7 @@
 | ge_ | doesn't exist in autograd | N/A |
 | eq | done | yes |
 | ne | done | yes |
-| ne_ | doesn't exist in autograd | |
+| ne_ | doesn't exist in autograd | N/A |
 | min | | |
 | max | | |
 | masked_fill | | |
