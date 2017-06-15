@@ -19,7 +19,7 @@
 | masked_fill | | |
 | masked_copy_ | | |
 | dist          | | |
-| atan2 | | |
+| atan2 | doesn't exist in autograd | N/A |
 | atan2_ | doesn't exist in autograd | N/A |
 | pow | done | yes |
 | pow_ | doesn't exist in autograd | N/A |
