@@ -23,7 +23,7 @@
 | atan2_ | doesn't exist in autograd | N/A |
 | pow | done | yes |
 | pow_ | doesn't exist in autograd | N/A |
-| lerp | | |
+| lerp | done | yes |
 | lerp_ | doesn't exist in autograd | N/A |
 | add | done |  yes |
 | add_ | done | yes |
