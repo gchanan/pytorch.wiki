@@ -37,11 +37,11 @@
 | fmod_ | doesn't exist in autograd | N/A |
 | remainder | | |
 | remainder_ | doesn't exist in autograd | N/A |
-| addmm | | |
-| addmv | | |
+| addmm | done | no |
+| addmv | done | no |
 | addr | done | no |
-| addbmm | | |
-| baddbmm | | |
+| addbmm | done | no |
+| baddbmm | done | no |
 | addcmul | done | yes |
 | addcmul_ | done | yes |
 | addcdiv | done | yes |
