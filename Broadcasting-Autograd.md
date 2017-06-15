@@ -3,16 +3,16 @@
 | copy      | doesn't exist in autograd | N/A |
 | apply     | doesn't exist in autograd | N/A |
 | apply2    | doesn't exist in autograd | N/A |
-| lt        | ? | done |
+| lt        | done | yes |
 | lt_       | doesn't exist in autograd | N/A |
-| gt | ? | done |
+| gt | done | yes |
 | gt_ | doesn't exist in autograd | N/A |
-| le | ? | done |
+| le | done | yes |
 | le_ | doesn't exist in autograd | N/A |
-| ge | ? | done |
+| ge | done | yes |
 | ge_ | doesn't exist in autograd | N/A |
-| eq | | |
-| ne | | |
+| eq | done | yes |
+| ne | done | yes |
 | ne_ | doesn't exist in autograd | |
 | min | | |
 | max | | |
