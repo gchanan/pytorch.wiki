@@ -18,7 +18,7 @@
 | max | done | yes |
 | masked_fill | | |
 | masked_copy_ | | |
-| dist          | | |
+| dist          | done | yes |
 | atan2 | doesn't exist in autograd | N/A |
 | atan2_ | doesn't exist in autograd | N/A |
 | pow | done | yes |
