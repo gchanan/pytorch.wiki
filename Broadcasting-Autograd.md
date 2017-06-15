@@ -14,8 +14,8 @@
 | eq | done | yes |
 | ne | done | yes |
 | ne_ | doesn't exist in autograd | N/A |
-| min | | |
-| max | | |
+| min | done | yes |
+| max | done | yes |
 | masked_fill | | |
 | masked_copy_ | | |
 | dist          | | |
