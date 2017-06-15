@@ -33,9 +33,9 @@
 | mul_ | only supports scalar multiplication | N/A |
 | div | done | yes |
 | div_ | only supports scalar multiplication | N/A |
-| fmod | | |
+| fmod | done | yes |
 | fmod_ | doesn't exist in autograd | N/A |
-| remainder | | |
+| remainder | done | yes |
 | remainder_ | doesn't exist in autograd | N/A |
 | addmm | done | no |
 | addmv | done | no |
