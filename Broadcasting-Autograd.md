@@ -16,7 +16,7 @@
 | ne_ | doesn't exist in autograd | N/A |
 | min | done | yes |
 | max | done | yes |
-| masked_fill | | |
+| masked_fill | done | yes |
 | masked_copy_ | | |
 | dist          | done | yes |
 | atan2 | doesn't exist in autograd | N/A |
