@@ -21,7 +21,7 @@
 | dist          | | |
 | atan2 | | |
 | atan2_ | doesn't exist in autograd | N/A |
-| pow | | |
+| pow | done | yes |
 | pow_ | doesn't exist in autograd | N/A |
 | lerp | | |
 | lerp_ | doesn't exist in autograd | N/A |
