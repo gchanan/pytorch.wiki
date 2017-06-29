@@ -1,72 +1,94 @@
 ### Functions
 
-| Function      | Supports Double Backwrds?           | Type |
+| Function      | Supports Double Backwards?           | Type |
 | ------------- | ------------- | -------------------- | 
-| ConstantPad2d | no | python |
-| adaptive_max_pool2d | ? | |
-| hardtanh | no | |
-| rrelu | ? | |
-| ConvNd | ? | |
-| alpha_dropout | ? | |
-| kl_div | ? | |
-| selu | ? | | |
-| torch.nn.functional.Integral | ? | |
-| avg_pool1d | ? | |
-| leaky_relu | ? | |
-| sigmoid | ? | |
-| Variable | ? | |
-| avg_pool2d | ? | |
-| linear | ? | |
-| smooth_l1_loss | ? | |
-| avg_pool3d | ? | |
-| log_softmax | ? | |
-| softmax | ? | |
-| batch_norm | ? | |
-| logsigmoid | ? | |
-| softmin | ? | |
-| bilinear | ? | |
-| lp_pool2d | ? | |
-| softplus | ? | |
-| binary_cross_entropy | ? | |
-| max_pool1d | ? | |
-| softshrink | ? | |
-| binary_cross_entropy_with_logits( | ? | |
-| max_pool2d( | ? | |
-| softsign( | ? | |
-| conv1d( | ? | |
-| max_pool3d( | ? | |
-| tanh( | ? | |
-| conv2d( | ? | |
-| max_unpool1d( | ? | |
-| tanhshrink( | ? | |
-| conv3d( | ? | |
-| max_unpool2d( | ? | |
-| threshold( | ? | |
-| conv_transpose1d( | ? |  |
-| max_unpool3d( | ? | |
-| adaptive_avg_pool2d(  | ? | |
-| glu(  | ? | |
-| relu(  | ? | |
-| adaptive_max_pool1d(  | ? | |
-| hardshrink(  | ? | |
-| relu6(  | ? | |
-| conv_transpose2d(  | ? | |
-| nll_loss(  | ? | |
-| triplet_margin_loss(  | ? | |
-| conv_transpose3d(  | ? | |
-| normalize(  | ? | |
-| upsample(  | ? | |
-| cosine_similarity(  | ? | |
-| pad(  | ? | |
-| upsample_bilinear(  | ? | |
-| cross_entropy(  | ? | |
-| pairwise_distance(  | ? | |
-| upsample_nearest(  | ? | |
-| dropout(  | ? | |
-| pixel_shuffle(  | ? | |
-| adaptive_avg_pool1d(  | ? | |
-| elu(  | ? | |
-| prelu(  | ? |
-
-### Modules
+| torch.nn._functions.thnn.auto.ELU | | |
+| torch.nn._functions.thnn.auto.Hardtanh | | |
+| torch.nn._functions.thnn.activation.RReLU | | |
+| torch.nn._functions.thnn.activation.SELU | | |
+| torch.nn._functions.dropout.Dropout | | |
+| torch.nn._functions.dropout.FeatureDropout | | |
+| torch.nn._functions.rnn.CudnnRNN | | |
+| torch.nn._functions.thnn.auto.TemporalRowConvolution | | |
+| torch.nn._functions.thnn.auto.SpatialUpSamplingBilinear | | |
+| torch.nn._functions.thnn.auto.Square | | |
+| torch.nn._functions.thnn.auto.Softshrink | | |
+| torch.nn._functions.thnn.auto.Softmax | | |
+| torch.nn._functions.thnn.auto.SpatialConvolutionLocal | | |
+| torch.nn._functions.thnn.auto.L1Loss | | |
+| torch.nn._functions.thnn.auto.MarginCriterion | | |
+| torch.nn._functions.thnn.auto.VolumetricDilatedMaxPooling | | |
+| torch.nn._functions.thnn.auto.SpatialUpSamplingNearest | | |
+| torch.nn._functions.thnn.auto.MSELoss | | |
+| torch.nn._functions.thnn.auto.MultiLabelMarginLoss | | |
+| torch.nn._functions.thnn.auto.LogSoftmax | | |
+| torch.nn._functions.thnn.auto._BCELoss | | |
+| torch.nn._functions.thnn.loss.BCELoss | | |
+| torch.nn._functions.thnn.auto.VolumetricDilatedConvolution | | |
+| torch.nn._functions.thnn.auto.ReplicationPad3d | | |
+| torch.nn._functions.thnn.auto.GatedLinear | | |
+| torch.nn._functions.thnn.auto.Tanh | | |
+| torch.nn._functions.thnn.auto.KLDivLoss | | |
+| torch.nn._functions.thnn.auto.VolumetricUpSamplingNearest | | |
+| torch.nn._functions.thnn.auto.VolumetricUpSamplingTrilinear | | |
+| torch.nn._functions.thnn.auto.ReplicationPad2d | | |
+| torch.nn._functions.thnn.auto.DilatedConv2d | | |
+| torch.nn._functions.thnn.auto.SpatialDepthWiseConvolution | | |
+| torch.nn._functions.thnn.auto.Hardshrink | | |
+| torch.nn._functions.thnn.auto.LogSigmoid | | |
+| torch.nn._functions.thnn.auto.Sqrt | | |
+| torch.nn._functions.thnn.auto.SmoothL1Loss | | |
+| torch.nn._functions.thnn.auto.NLLLoss2d | | |
+| torch.nn._functions.thnn.auto.SoftMarginLoss | | |
+| torch.nn._functions.thnn.auto.SpatialFullConvolutionMap | | |
+| torch.nn._functions.thnn.auto.SpatialSubSampling | | |
+| torch.nn._functions.thnn.auto.SpatialConvolutionMap | | |
+| torch.nn._functions.thnn.auto.VolumetricFractionalMaxPooling | | |
+| torch.nn._functions.thnn.auto.Abs | | |
+| torch.nn._functions.thnn.auto.NLLLoss | | |
+| torch.nn._functions.thnn.auto.ReflectionPad2d | | |
+| torch.nn._functions.thnn.auto.Softplus | | |
+| torch.nn._functions.thnn.auto.TemporalSubSampling | | |
+| torch.nn._functions.thnn.auto.SpatialFractionalMaxPooling | | |
+| torch.nn._functions.thnn.auto.MultiMarginLoss | | |
+| torch.nn._functions.thnn.auto.L1Cost | | |
+| torch.nn._functions.thnn.auto.Sigmoid | | |
+| torch.nn._functions.thnn.normalization.CrossMapLRN2d | | |
+| torch.nn._functions.thnn.activation.PReLU | | |
+| torch.nn._functions.thnn.activation.Softmin | | |
+| torch.nn._functions.thnn.activation.Threshold | | |
+| torch.nn._functions.thnn.activation.LeakyReLU | | |
+| torch.nn._functions.thnn.pooling.MaxPool1d | | |
+| torch.nn._functions.thnn.pooling.MaxPool2d | | |
+| torch.nn._functions.thnn.pooling.MaxPool3d | | |
+| torch.nn._functions.thnn.pooling.MaxUnpool2d | | |
+| torch.nn._functions.thnn.pooling.MaxUnpool3d | | |
+| torch.nn._functions.thnn.pooling.FractionalMaxPool2d | | |
+| torch.nn._functions.thnn.pooling.AvgPool2d | | |
+| torch.nn._functions.thnn.pooling.AvgPool3d | | |
+| torch.nn._functions.thnn.pooling.AdaptiveMaxPool1d | | |
+| torch.nn._functions.thnn.pooling.AdaptiveMaxPool2d | | |
+| torch.nn._functions.thnn.pooling.AdaptiveAvgPool1d | | |
+| torch.nn._functions.thnn.pooling.AdaptiveAvgPool2d | | |
+| torch.nn._functions.thnn.sparse.Embedding | | |
+| torch.nn._functions.thnn.sparse.EmbeddingBag | | |
+| torch.nn._functions.thnn.upsampling._UpsamplingBase | | |
+| torch.nn._functions.thnn.upsampling.UpsamplingNearest2d | | |
+| torch.nn._functions.thnn.upsampling.UpsamplingNearest3d | | |
+| torch.nn._functions.thnn.upsampling.UpsamplingTrilinear3d | | |
+| torch.nn._functions.thnn.upsampling._UpsamplingFunctionalBase | | |
+| torch.nn._functions.thnn.upsampling.UpsamplingBilinear2d | | |
+| torch.nn._functions.thnn.rnnFusedPointwise.GRUFused | | |
+| torch.nn._functions.thnn.rnnFusedPointwise.LSTMFused | | |
+| torch.nn._functions.linear.Linear | | |
+| torch.nn._functions.linear.Bilinear | | |
+| torch.nn._functions.conv.ConvNd | | |
+| torch.nn._functions.padding.ConstantPad2d | | |
+| torch.nn._functions.activation.Softsign | | |
+| torch.nn._functions.loss.CosineEmbeddingLoss | | |
+| torch.nn._functions.loss.HingeEmbeddingLoss | | |
+| torch.nn._functions.loss.MarginRankingLoss | | |
+| torch.nn.parallel._functions.Broadcast | | |
+| torch.nn.parallel._functions.Gather | | |
+| torch.nn.parallel._functions.Scatter | | |
 
