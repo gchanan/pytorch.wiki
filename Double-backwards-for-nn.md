@@ -56,8 +56,8 @@
 | torch.nn._functions.thnn.normalization.CrossMapLRN2d | | |
 | torch.nn._functions.thnn.activation.PReLU | | |
 | torch.nn._functions.thnn.activation.Softmin | no | |
-| torch.nn._functions.thnn.activation.Threshold | | |
-| torch.nn._functions.thnn.activation.LeakyReLU | | |
+| torch.nn._functions.thnn.activation.Threshold | yes | |
+| torch.nn._functions.thnn.activation.LeakyReLU | yes | |
 | torch.nn._functions.thnn.pooling.MaxPool1d | | |
 | torch.nn._functions.thnn.pooling.MaxPool2d | | |
 | torch.nn._functions.thnn.pooling.MaxPool3d | | |
