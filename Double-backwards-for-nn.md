@@ -85,9 +85,9 @@
 | torch.nn._functions.conv.ConvNd | | |
 | torch.nn._functions.padding.ConstantPad2d | yes | |
 | torch.nn._functions.activation.Softsign | | |
-| torch.nn._functions.loss.CosineEmbeddingLoss | | |
-| torch.nn._functions.loss.HingeEmbeddingLoss | | |
-| torch.nn._functions.loss.MarginRankingLoss | | |
+| torch.nn._functions.loss.CosineEmbeddingLoss | no | |
+| torch.nn._functions.loss.HingeEmbeddingLoss | no | |
+| torch.nn._functions.loss.MarginRankingLoss | no | |
 | torch.nn.parallel._functions.Broadcast | | |
 | torch.nn.parallel._functions.Gather | | |
 | torch.nn.parallel._functions.Scatter | | |
