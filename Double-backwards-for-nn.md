@@ -6,8 +6,8 @@
 | torch.nn._functions.thnn.auto.Hardtanh | no | |
 | torch.nn._functions.thnn.activation.RReLU | no | |
 | torch.nn._functions.thnn.activation.SELU | no | |
-| torch.nn._functions.dropout.Dropout | | |
-| torch.nn._functions.dropout.FeatureDropout | | |
+| torch.nn._functions.dropout.Dropout | yes | |
+| torch.nn._functions.dropout.FeatureDropout | yes | |
 | torch.nn._functions.rnn.CudnnRNN | | |
 | torch.nn._functions.thnn.auto.TemporalRowConvolution | no | |
 | torch.nn._functions.thnn.auto.SpatialUpSamplingBilinear | no | |
