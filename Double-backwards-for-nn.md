@@ -1,10 +1,10 @@
 ### Functions
 
-| Function      | Supports Double Backwrds?           |
+| Function      | Supports Double Backwrds?           | Type |
 | ------------- | ------------- |
-| ConstantPad2d | no |
+| ConstantPad2d | no | python |
 | adaptive_max_pool2d | ? |
-| hardtanh | ? |
+| hardtanh | no |
 | rrelu | ? |
 | ConvNd | ? |
 | alpha_dropout | ? |
