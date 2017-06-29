@@ -44,6 +44,29 @@
 | threshold( | ? |
 | conv_transpose1d( | ? | 
 | max_unpool3d( | ? |
+| adaptive_avg_pool2d(  | ? |
+| glu(  | ? |
+| relu(  | ? |
+| adaptive_max_pool1d(  | ? |
+| hardshrink(  | ? |
+| relu6(  | ? |
+| conv_transpose2d(  | ? |
+| nll_loss(  | ? |
+| triplet_margin_loss(  | ? |
+| conv_transpose3d(  | ? |
+| normalize(  | ? |
+| upsample(  | ? |
+| cosine_similarity(  | ? |
+| pad(  | ? |
+| upsample_bilinear(  | ? |
+| cross_entropy(  | ? |
+| pairwise_distance(  | ? |
+| upsample_nearest(  | ? |
+| dropout(  | ? |
+| pixel_shuffle(  | ? |
+| adaptive_avg_pool1d(  | ? |
+| elu(  | ? |
+| prelu(  | ? |
 
 ### Modules
 
