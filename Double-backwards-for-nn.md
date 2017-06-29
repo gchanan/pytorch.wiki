@@ -36,23 +36,23 @@
 | torch.nn._functions.thnn.auto.SpatialDepthWiseConvolution | no | |
 | torch.nn._functions.thnn.auto.Hardshrink | no | |
 | torch.nn._functions.thnn.auto.LogSigmoid | no | |
-| torch.nn._functions.thnn.auto.Sqrt | | |
-| torch.nn._functions.thnn.auto.SmoothL1Loss | | |
-| torch.nn._functions.thnn.auto.NLLLoss2d | | |
-| torch.nn._functions.thnn.auto.SoftMarginLoss | | |
-| torch.nn._functions.thnn.auto.SpatialFullConvolutionMap | | |
-| torch.nn._functions.thnn.auto.SpatialSubSampling | | |
-| torch.nn._functions.thnn.auto.SpatialConvolutionMap | | |
-| torch.nn._functions.thnn.auto.VolumetricFractionalMaxPooling | | |
-| torch.nn._functions.thnn.auto.Abs | | |
-| torch.nn._functions.thnn.auto.NLLLoss | | |
-| torch.nn._functions.thnn.auto.ReflectionPad2d | | |
-| torch.nn._functions.thnn.auto.Softplus | | |
-| torch.nn._functions.thnn.auto.TemporalSubSampling | | |
-| torch.nn._functions.thnn.auto.SpatialFractionalMaxPooling | | |
-| torch.nn._functions.thnn.auto.MultiMarginLoss | | |
-| torch.nn._functions.thnn.auto.L1Cost | | |
-| torch.nn._functions.thnn.auto.Sigmoid | | |
+| torch.nn._functions.thnn.auto.Sqrt | no | |
+| torch.nn._functions.thnn.auto.SmoothL1Loss | no | |
+| torch.nn._functions.thnn.auto.NLLLoss2d | no | |
+| torch.nn._functions.thnn.auto.SoftMarginLoss | no | |
+| torch.nn._functions.thnn.auto.SpatialFullConvolutionMap | no | |
+| torch.nn._functions.thnn.auto.SpatialSubSampling | no | |
+| torch.nn._functions.thnn.auto.SpatialConvolutionMap | no | |
+| torch.nn._functions.thnn.auto.VolumetricFractionalMaxPooling | no | |
+| torch.nn._functions.thnn.auto.Abs | no | |
+| torch.nn._functions.thnn.auto.NLLLoss | no | |
+| torch.nn._functions.thnn.auto.ReflectionPad2d | no | |
+| torch.nn._functions.thnn.auto.Softplus | no | |
+| torch.nn._functions.thnn.auto.TemporalSubSampling | no | |
+| torch.nn._functions.thnn.auto.SpatialFractionalMaxPooling | no | |
+| torch.nn._functions.thnn.auto.MultiMarginLoss | no | |
+| torch.nn._functions.thnn.auto.L1Cost | no | |
+| torch.nn._functions.thnn.auto.Sigmoid | no | |
 | torch.nn._functions.thnn.normalization.CrossMapLRN2d | | |
 | torch.nn._functions.thnn.activation.PReLU | | |
 | torch.nn._functions.thnn.activation.Softmin | | |
