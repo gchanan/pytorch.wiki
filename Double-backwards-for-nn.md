@@ -30,6 +30,20 @@
 | binary_cross_entropy | ? |
 | max_pool1d | ? |
 | softshrink | ? |
+| binary_cross_entropy_with_logits( | ? |
+| max_pool2d( | ? |
+| softsign( | ? |
+| conv1d( | ? |
+| max_pool3d( | ? |
+| tanh( | ? |
+| conv2d( | ? |
+| max_unpool1d( | ? |
+| tanhshrink( | ? |
+| conv3d( | ? |
+| max_unpool2d( | ? |
+| threshold( | ? |
+| conv_transpose1d( | ? | 
+| max_unpool3d( | ? |
 
 ### Modules
 
