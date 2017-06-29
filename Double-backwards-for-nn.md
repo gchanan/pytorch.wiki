@@ -1,7 +1,7 @@
 ### Functions
 
 | Function      | Supports Double Backwrds?           | Type |
-| ------------- | ------------- |
+| ------------- | ------------- | -------------------- | 
 | ConstantPad2d | no | python |
 | adaptive_max_pool2d | ? | |
 | hardtanh | no | |
