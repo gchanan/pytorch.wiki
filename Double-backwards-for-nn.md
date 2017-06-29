@@ -64,8 +64,8 @@
 | torch.nn._functions.thnn.pooling.MaxUnpool2d | | |
 | torch.nn._functions.thnn.pooling.MaxUnpool3d | | |
 | torch.nn._functions.thnn.pooling.FractionalMaxPool2d | | |
-| torch.nn._functions.thnn.pooling.AvgPool2d | | |
-| torch.nn._functions.thnn.pooling.AvgPool3d | | |
+| torch.nn._functions.thnn.pooling.AvgPool2d | no | |
+| torch.nn._functions.thnn.pooling.AvgPool3d | no | |
 | torch.nn._functions.thnn.pooling.AdaptiveMaxPool1d | | |
 | torch.nn._functions.thnn.pooling.AdaptiveMaxPool2d | | |
 | torch.nn._functions.thnn.pooling.AdaptiveAvgPool1d | | |
