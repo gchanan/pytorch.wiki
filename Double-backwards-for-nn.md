@@ -2,40 +2,40 @@
 
 | Function      | Supports Double Backwards?           | Type |
 | ------------- | ------------- | -------------------- | 
-| torch.nn._functions.thnn.auto.ELU | | |
-| torch.nn._functions.thnn.auto.Hardtanh | | |
+| torch.nn._functions.thnn.auto.ELU | no | |
+| torch.nn._functions.thnn.auto.Hardtanh | no | |
 | torch.nn._functions.thnn.activation.RReLU | | |
 | torch.nn._functions.thnn.activation.SELU | | |
 | torch.nn._functions.dropout.Dropout | | |
 | torch.nn._functions.dropout.FeatureDropout | | |
 | torch.nn._functions.rnn.CudnnRNN | | |
-| torch.nn._functions.thnn.auto.TemporalRowConvolution | | |
-| torch.nn._functions.thnn.auto.SpatialUpSamplingBilinear | | |
-| torch.nn._functions.thnn.auto.Square | | |
-| torch.nn._functions.thnn.auto.Softshrink | | |
-| torch.nn._functions.thnn.auto.Softmax | | |
-| torch.nn._functions.thnn.auto.SpatialConvolutionLocal | | |
-| torch.nn._functions.thnn.auto.L1Loss | | |
-| torch.nn._functions.thnn.auto.MarginCriterion | | |
-| torch.nn._functions.thnn.auto.VolumetricDilatedMaxPooling | | |
-| torch.nn._functions.thnn.auto.SpatialUpSamplingNearest | | |
-| torch.nn._functions.thnn.auto.MSELoss | | |
-| torch.nn._functions.thnn.auto.MultiLabelMarginLoss | | |
-| torch.nn._functions.thnn.auto.LogSoftmax | | |
-| torch.nn._functions.thnn.auto._BCELoss | | |
-| torch.nn._functions.thnn.loss.BCELoss | | |
-| torch.nn._functions.thnn.auto.VolumetricDilatedConvolution | | |
-| torch.nn._functions.thnn.auto.ReplicationPad3d | | |
-| torch.nn._functions.thnn.auto.GatedLinear | | |
-| torch.nn._functions.thnn.auto.Tanh | | |
-| torch.nn._functions.thnn.auto.KLDivLoss | | |
-| torch.nn._functions.thnn.auto.VolumetricUpSamplingNearest | | |
-| torch.nn._functions.thnn.auto.VolumetricUpSamplingTrilinear | | |
-| torch.nn._functions.thnn.auto.ReplicationPad2d | | |
-| torch.nn._functions.thnn.auto.DilatedConv2d | | |
-| torch.nn._functions.thnn.auto.SpatialDepthWiseConvolution | | |
-| torch.nn._functions.thnn.auto.Hardshrink | | |
-| torch.nn._functions.thnn.auto.LogSigmoid | | |
+| torch.nn._functions.thnn.auto.TemporalRowConvolution | no | |
+| torch.nn._functions.thnn.auto.SpatialUpSamplingBilinear | no | |
+| torch.nn._functions.thnn.auto.Square | no | |
+| torch.nn._functions.thnn.auto.Softshrink | no | |
+| torch.nn._functions.thnn.auto.Softmax | no | |
+| torch.nn._functions.thnn.auto.SpatialConvolutionLocal | no | |
+| torch.nn._functions.thnn.auto.L1Loss | no | |
+| torch.nn._functions.thnn.auto.MarginCriterion | no | |
+| torch.nn._functions.thnn.auto.VolumetricDilatedMaxPooling | no | |
+| torch.nn._functions.thnn.auto.SpatialUpSamplingNearest | no | |
+| torch.nn._functions.thnn.auto.MSELoss | no | |
+| torch.nn._functions.thnn.auto.MultiLabelMarginLoss | no | |
+| torch.nn._functions.thnn.auto.LogSoftmax | no | |
+| torch.nn._functions.thnn.auto._BCELoss | no | |
+| torch.nn._functions.thnn.loss.BCELoss | no | |
+| torch.nn._functions.thnn.auto.VolumetricDilatedConvolution | no | |
+| torch.nn._functions.thnn.auto.ReplicationPad3d | no | |
+| torch.nn._functions.thnn.auto.GatedLinear | no | |
+| torch.nn._functions.thnn.auto.Tanh | no | |
+| torch.nn._functions.thnn.auto.KLDivLoss | no | |
+| torch.nn._functions.thnn.auto.VolumetricUpSamplingNearest | no | |
+| torch.nn._functions.thnn.auto.VolumetricUpSamplingTrilinear | no | |
+| torch.nn._functions.thnn.auto.ReplicationPad2d | no | |
+| torch.nn._functions.thnn.auto.DilatedConv2d | no | |
+| torch.nn._functions.thnn.auto.SpatialDepthWiseConvolution | no | |
+| torch.nn._functions.thnn.auto.Hardshrink | no | |
+| torch.nn._functions.thnn.auto.LogSigmoid | no | |
 | torch.nn._functions.thnn.auto.Sqrt | | |
 | torch.nn._functions.thnn.auto.SmoothL1Loss | | |
 | torch.nn._functions.thnn.auto.NLLLoss2d | | |
