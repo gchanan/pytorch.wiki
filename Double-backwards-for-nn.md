@@ -79,7 +79,7 @@
 | torch.nn._functions.thnn.rnnFusedPointwise.GRUFused | | |
 | torch.nn._functions.thnn.rnnFusedPointwise.LSTMFused | | |
 | torch.nn._functions.linear.Linear | yes | |
-| torch.nn._functions.linear.Bilinear | no | |
+| torch.nn._functions.linear.Bilinear | yes | |
 | torch.nn._functions.conv.ConvNd | | |
 | torch.nn._functions.padding.ConstantPad2d | yes | |
 | torch.nn._functions.activation.Softsign | | |
