@@ -80,10 +80,10 @@
 | torch.nn._functions.thnn.upsampling.UpsamplingBilinear2d | | |
 | torch.nn._functions.thnn.rnnFusedPointwise.GRUFused | | |
 | torch.nn._functions.thnn.rnnFusedPointwise.LSTMFused | | |
-| torch.nn._functions.linear.Linear | | |
-| torch.nn._functions.linear.Bilinear | | |
+| torch.nn._functions.linear.Linear | yes | |
+| torch.nn._functions.linear.Bilinear | no | |
 | torch.nn._functions.conv.ConvNd | | |
-| torch.nn._functions.padding.ConstantPad2d | | |
+| torch.nn._functions.padding.ConstantPad2d | yes | |
 | torch.nn._functions.activation.Softsign | | |
 | torch.nn._functions.loss.CosineEmbeddingLoss | | |
 | torch.nn._functions.loss.HingeEmbeddingLoss | | |
