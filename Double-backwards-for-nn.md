@@ -4,8 +4,8 @@
 | ------------- | ------------- | -------------------- | 
 | torch.nn._functions.thnn.auto.ELU | no | |
 | torch.nn._functions.thnn.auto.Hardtanh | no | |
-| torch.nn._functions.thnn.activation.RReLU | | |
-| torch.nn._functions.thnn.activation.SELU | | |
+| torch.nn._functions.thnn.activation.RReLU | no | |
+| torch.nn._functions.thnn.activation.SELU | no | |
 | torch.nn._functions.dropout.Dropout | | |
 | torch.nn._functions.dropout.FeatureDropout | | |
 | torch.nn._functions.rnn.CudnnRNN | | |
@@ -55,7 +55,7 @@
 | torch.nn._functions.thnn.auto.Sigmoid | no | |
 | torch.nn._functions.thnn.normalization.CrossMapLRN2d | | |
 | torch.nn._functions.thnn.activation.PReLU | | |
-| torch.nn._functions.thnn.activation.Softmin | | |
+| torch.nn._functions.thnn.activation.Softmin | no | |
 | torch.nn._functions.thnn.activation.Threshold | | |
 | torch.nn._functions.thnn.activation.LeakyReLU | | |
 | torch.nn._functions.thnn.pooling.MaxPool1d | | |
