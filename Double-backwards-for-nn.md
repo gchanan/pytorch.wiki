@@ -72,11 +72,9 @@
 | torch.nn._functions.thnn.pooling.AdaptiveAvgPool2d | | |
 | torch.nn._functions.thnn.sparse.Embedding | | |
 | torch.nn._functions.thnn.sparse.EmbeddingBag | | |
-| torch.nn._functions.thnn.upsampling._UpsamplingBase | | |
 | torch.nn._functions.thnn.upsampling.UpsamplingNearest2d | | |
 | torch.nn._functions.thnn.upsampling.UpsamplingNearest3d | | |
 | torch.nn._functions.thnn.upsampling.UpsamplingTrilinear3d | | |
-| torch.nn._functions.thnn.upsampling._UpsamplingFunctionalBase | | |
 | torch.nn._functions.thnn.upsampling.UpsamplingBilinear2d | | |
 | torch.nn._functions.thnn.rnnFusedPointwise.GRUFused | | |
 | torch.nn._functions.thnn.rnnFusedPointwise.LSTMFused | | |
