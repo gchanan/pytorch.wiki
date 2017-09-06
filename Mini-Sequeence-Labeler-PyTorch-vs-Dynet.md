@@ -98,6 +98,18 @@ Results:
 
 Note this is inconsistent with the numbers in the twitter post, so we should investigate further; but it does suggest overhead is the main issue.
 
+## Reducing the overhead
+
+The most obvious source of overhead with the above commits is python overhead with Variables.  To give a rough estimate of how much we can reduce this, I wrote a (forward only) C++ autograd function and benchmark [here](https://github.com/gchanan/pytorch/commit/1949e665f6c9634ae5463d50020a400d78061788).  (Ideally we'd implement Addmm/Linear, but that would take significantly more work for the estimate.)  Here are the results:
+
+```
+addmm tensors 0.1502497512847185
+addmm variables 1.0853378642350435
+add tensors 0.08180552534759045
+add variables (python) 0.5146038364619017
+add variables (C++) 0.17780386470258236
+```
+
 ## Plan
 
 The current short term plan is to make it easier to write autograd functions in C++, utilizing [ATen](https://github.com/zdevito/ATen).  I just added a [https://github.com/zdevito/ATen/pull/49](PR) to add broadcasting, so moving autograd functions from python to C++ will be as seamless as possible.
