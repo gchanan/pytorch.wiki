@@ -100,15 +100,25 @@ Note this is inconsistent with the numbers in the twitter post, so we should inv
 
 ## Reducing the overhead
 
-The most obvious source of overhead with the above commits is python overhead with Variables.  To give a rough estimate of how much we can reduce this, I wrote a (forward only) C++ autograd function and benchmark [here](https://github.com/gchanan/pytorch/commit/1949e665f6c9634ae5463d50020a400d78061788).  (Ideally we'd implement Addmm/Linear, but that would take significantly more work for the estimate.)  Here are the results:
+The most obvious source of overhead with the above commits is python overhead with Variables.  To give a rough estimate of how much we can reduce this, I wrote a (forward only) C++ autograd function and benchmark [here](https://github.com/gchanan/pytorch/commit/1949e665f6c9634ae5463d50020a400d78061788).  (Ideally we'd implement Addmm/Linear, but that would take significantly more work to get the estimate.)  Here are the results:
 
-```
-addmm tensors 0.1502497512847185
-addmm variables 1.0853378642350435
-add tensors 0.08180552534759045
-add variables (python) 0.5146038364619017
-add variables (C++) 0.17780386470258236
-```
+| Run  | Time (s) for 100000 iterations | Variable overhead |
+| ---- | ------------------------------ | ----------------- |
+| addmm tensors | 0.150 | 0 |
+| addmm variables | 1.086 | 0.936 |
+| add tensors | 0.082 | 0 |
+| add variables (python) | 0.515 | 0.433 |
+| add variables (C++) | 0.178 | 0.096 | 
+
+So, the C++ code is ~3x faster than the python code and the Variable overhead is reduced by ~4.5x; given the variable overhead is higher for Addmm/Linear than Add and I spent no time optimizing this, it seems likely we can get more than 3x/4.5x out of moving the C++ functions to autograd.  Even with pessimistic assumptions, reducing the Variable overhead of the Linear benchmark by 4.5x would leave us at:
+
+| Version | Time (s) |
+| ------- | -------- |
+| master  | 5.74     |
+| v0.12   | 1.94     |
+| master (C++) estimated | 2.78 |
+
+and if those gains are consistent for the backward (we'd have to measure the non-Variable forward to estimate forward overhead), we could reduce the backward from ~5.8 seconds currently to ~1.9 seconds.  Still slower than Dynet is currently, but with conservative assumptions and not estimating gains for the forward.
 
 ## Plan
 
