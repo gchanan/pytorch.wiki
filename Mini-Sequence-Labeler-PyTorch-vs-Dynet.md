@@ -114,7 +114,7 @@ So, the C++ code is ~3x faster than the python code and the Variable overhead is
 
 | Version | Time (s) |
 | ------- | -------- |
-| master  | 5.74     |
+| master (11/28/17) | 3.22      |
 | v0.12   | 1.94     |
 | master (C++) estimated | 2.78 |
 
