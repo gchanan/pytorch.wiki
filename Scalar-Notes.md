@@ -10,9 +10,9 @@
 | median |
 | mean |
 | var |
-| std |
-| sum |
-| prod |
+| std | 
+| sum | 0 | identity if dim in [0, 1] |
+| prod | 1 | identity if dim in [0, 1] |
 | norm |
 
 ### NN functions
