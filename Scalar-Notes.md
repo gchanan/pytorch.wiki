@@ -30,6 +30,12 @@
 | cumprod |
 | cross |
 
+### Tensor properties
+| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| --------------- | -------------         | ---------------------- | -------------- | --------------- |
+| size |
+| stride |
+
 
 ### Uncategorized functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
@@ -50,11 +56,9 @@
 | narrow |
 | permute |
 | select |
-| size |
 | slice |
 | split |
 | squeeze |
 | stack |
-| stride |
 | unsqueeze |
 
