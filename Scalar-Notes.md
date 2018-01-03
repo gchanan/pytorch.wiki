@@ -1,14 +1,14 @@
 ## Axis functions
 
 ### Reduction functions
-| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| Function        | NumPy Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
 | min | error | identity |
 | max | error | identity |
-| kthvalue |
-| mode |
-| median |
-| mean |
+| kthvalue | |
+| mode | | |
+| median | NaN |  identity |
+| mean | | NaN | identity |
 | var | Error | NaN |
 | std | Error | NaN |
 | sum | 0 | identity if dim in [0, 1] | | |
