@@ -28,6 +28,8 @@
 | renorm |
 | cumsum |
 | cumprod |
+| cross |
+
 
 ### Uncategorized functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
@@ -43,7 +45,6 @@
 | gather |
 | sort |
 | topk |
-| cross |
 | cat |
 | chunk |
 | narrow |
