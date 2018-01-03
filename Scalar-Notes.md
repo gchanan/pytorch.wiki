@@ -8,7 +8,7 @@
 | kthvalue | |
 | mode | | |
 | median | NaN |  identity |
-| mean | | NaN | identity |
+| mean | NaN | identity |
 | var | Error | NaN |
 | std | Error | NaN |
 | sum | 0 | identity if dim in [0, 1] | | |
