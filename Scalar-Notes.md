@@ -11,9 +11,9 @@
 | mean |
 | var | Error | NaN |
 | std | Error | NaN |
-| sum | 0 | identity if dim in [0, 1] | No | No |
-| prod | 1 | identity if dim in [0, 1] | No | No |
-| norm |
+| sum | 0 | identity if dim in [0, 1] | | |
+| prod | 1 | identity if dim in [0, 1] | | |
+| norm | 0 | 1 | | |
 
 ### NN functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
