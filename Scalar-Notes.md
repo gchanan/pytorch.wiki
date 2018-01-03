@@ -22,6 +22,13 @@
 | log_softmax |
 | softmax |
 
+### Math functions
+| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| --------------- | -------------         | ---------------------- | -------------- | --------------- |
+| renorm |
+| cumsum |
+| cumprod |
+
 ### Uncategorized functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
@@ -36,9 +43,6 @@
 | gather |
 | sort |
 | topk |
-| renorm |
-| cumsum |
-| cumprod |
 | cross |
 | cat |
 | chunk |
