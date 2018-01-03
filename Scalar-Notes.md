@@ -37,28 +37,32 @@
 | stride |
 
 
-### Uncategorized functions
+### Tensor shape
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
 | transpose |
+| unfold |
+| cat |
+| chunk |
+| permute |
+| slice |
+| split |
+| stack |
+| squeeze |
+| unsqueeze |
+
+### Uncategorized functions
+| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| --------------- | -------------         | ---------------------- | -------------- | --------------- |
 | index_select |
 | index_copy |
 | index_add |
 | index_fill |
-| unfold |
 | scatter_ |
 | scatter_add |
 | gather |
 | sort |
 | topk |
-| cat |
-| chunk |
-| narrow |
-| permute |
 | select |
-| slice |
-| split |
-| squeeze |
-| stack |
-| unsqueeze |
+
 
