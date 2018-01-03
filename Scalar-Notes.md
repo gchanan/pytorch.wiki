@@ -9,8 +9,8 @@
 | mode | | |
 | median | NaN |  identity |
 | mean | NaN | identity |
-| var | Error | NaN |
-| std | Error | NaN |
+| var | NaN | NaN |
+| std | NaN | NaN |
 | sum | 0 | identity if dim in [0, 1] | | |
 | prod | 1 | identity if dim in [0, 1] | | |
 | norm | 0 | 1 | | |
