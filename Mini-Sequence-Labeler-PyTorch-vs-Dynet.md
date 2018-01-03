@@ -116,7 +116,6 @@ So, the C++ code is ~3x faster than the python code and the Variable overhead is
 | ------- | -------- |
 | master (1/3/18) | 2.60      |
 | master (11/28/17) | 3.22      |
-| v0.12   | 1.94     |
 | master (C++) estimated | 2.78 |
 
 and if those gains are consistent for the backward (we'd have to measure the non-Variable forward to estimate forward overhead), we could reduce the backward from ~5.8 seconds currently to ~1.9 seconds.  Still slower than Dynet is currently, but with conservative assumptions and not estimating gains for the forward.
