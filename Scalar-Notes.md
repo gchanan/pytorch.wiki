@@ -3,8 +3,8 @@
 ### Reduction functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
-| min | empty | identity |
-| max | empty | identity |
+| min | error | identity |
+| max | error | identity |
 | kthvalue |
 | mode |
 | median |
