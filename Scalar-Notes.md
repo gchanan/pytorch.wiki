@@ -1,5 +1,28 @@
 ## Axis functions
 
+### Reduction functions
+| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| --------------- | -------------         | ---------------------- | -------------- | --------------- |
+| min |
+| max |
+| kthvalue |
+| mode |
+| median |
+| mean |
+| var |
+| std |
+| sum |
+| prod |
+| norm |
+
+### NN functions
+| Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
+| --------------- | -------------         | ---------------------- | -------------- | --------------- |
+| glu |
+| log_softmax |
+| softmax |
+
+### Uncategorized functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
 | transpose |
@@ -11,27 +34,13 @@
 | scatter_ |
 | scatter_add |
 | gather |
-| min |
-| max |
-| kthvalue |
-| mode |
-| median |
 | sort |
 | topk |
-| mean |
-| var |
-| std |
-| norm |
 | renorm |
-| sum |
-| prod |
 | cumsum |
 | cumprod |
 | cross |
 | cat |
-| glu |
-| log_softmax |
-| softmax |
 | chunk |
 | narrow |
 | permute |
