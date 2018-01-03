@@ -33,8 +33,8 @@
 ### Tensor properties
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
-| size |
-| stride |
+| size | valid | ? |
+| stride | valid | ? | 
 
 
 ### Tensor shape
