@@ -18,7 +18,7 @@
 ### NN functions
 | Function        | Empty tensor behavior | Scalar tensor behavior | Empty working? | Scalar working? |
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
-| glu |
+| glu | Error | Error |
 | log_softmax |
 | softmax |
 
