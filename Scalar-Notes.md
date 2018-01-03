@@ -5,7 +5,7 @@
 | --------------- | -------------         | ---------------------- | -------------- | --------------- |
 | min | error | identity |
 | max | error | identity |
-| kthvalue | | |
+| kthvalue | no equivalent, error | identity |
 | mode | (SciPy) empty | identity |
 | median | NaN |  identity |
 | mean | NaN | identity |
