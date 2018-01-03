@@ -11,8 +11,8 @@
 | mean |
 | var |
 | std | 
-| sum | 0 | identity if dim in [0, 1] |
-| prod | 1 | identity if dim in [0, 1] |
+| sum | 0 | identity if dim in [0, 1] | No | No |
+| prod | 1 | identity if dim in [0, 1] | No | No |
 | norm |
 
 ### NN functions
