@@ -3,6 +3,7 @@
 - generate scalar tests in test_autograd
 - generate scalar tests in test_nn
 - change binding so scalar matches tensor or scalar
+- audit usage of size(dim), stride(dim) in derivatives.yaml
 
 ## Axis functions
 
