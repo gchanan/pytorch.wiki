@@ -4,6 +4,7 @@
 - generate scalar tests in test_nn
 - change binding so scalar matches tensor or scalar
 - audit usage of size(dim), stride(dim) in derivatives.yaml
+- add requires_grad to python binding.
 
 ## Axis functions
 
