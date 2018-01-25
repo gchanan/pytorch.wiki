@@ -1,5 +1,4 @@
 ## General TODO
-- add scalar tests for fill, index_fill, masked_fill
 - generate scalar tests in test_autograd
 - generate scalar tests in test_nn
 - change binding so scalar matches tensor or scalar
@@ -7,6 +6,7 @@
 
 ## DONE TODO
 - add requires_grad to python binding.
+- add scalar tests for fill, index_fill, masked_fill
 
 ## Axis functions
 
