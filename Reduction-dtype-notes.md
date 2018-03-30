@@ -8,7 +8,7 @@
 | mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | | | | |
 | norm  | Content Cell  | | | | |
 | prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | | |
-| std  | Content Cell  | | | | |
+| std  | [num.std](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.std.html)  | | | | |
 | sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | | | | |
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | |
 | cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)  | | | | |
