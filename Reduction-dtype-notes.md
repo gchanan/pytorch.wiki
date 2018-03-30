@@ -9,7 +9,7 @@
 | norm  | Content Cell  | | | | |
 | prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | | |
 | std  | Content Cell  | | | | |
-| sum  | Content Cell  | | | | |
+| sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | | | | |
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | |
 | cumprod  | Content Cell  | | | | |
 | cumsum  | Content Cell  | | | | |
