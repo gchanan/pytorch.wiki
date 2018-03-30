@@ -13,4 +13,4 @@
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | float64 | float64| Same | X| X| X|
 | cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)   | int64| uint64| Same | X| X| X|
 | cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | int64| uint64| Same | X| X| X|
-| renorm  | None  | N/A | N/A | N/A | X| X| X |
+| renorm  | None  | N/A | N/A | N/A | N/I| N/I|  |
