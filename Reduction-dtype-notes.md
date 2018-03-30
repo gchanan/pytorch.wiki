@@ -1,7 +1,7 @@
 | Function  | NumPy Equivalent | NumPy Int | NumPy Float |
 | ------------- | ------------- | ---------- | --------- |
 | kthvalue  | [numpy.partition](https://docs.scipy.org/doc/numpy-1.10.0/reference/generated/numpy.partition.html)  | | |
-| max  | Content Cell  | | |
+| max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  | | |
 | mean  | Content Cell  | | |
 | median  | Content Cell  | | |
 | min  | Content Cell  | | |
