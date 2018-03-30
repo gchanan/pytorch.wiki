@@ -2,15 +2,15 @@
 | ------------- | ------------- | ---------- | --------- | ----------- | ------------- | ---------- | ----- |
 | kthvalue  | [numpy.partition](https://docs.scipy.org/doc/numpy-1.10.0/reference/generated/numpy.partition.html)  | Same | Same |  Same | | | |
 | max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  |Same | Same | Same | | | |
-| mean  | [numpy.mean](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.mean.html)  | float64| float64 | Same | X| X| |
-| median  | [numpy.median](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.median.html)  | float64 | float64 | Same | X | X| |
+| mean  | [numpy.mean](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.mean.html)  | float64| float64 | Same | X| X| X|
+| median  | [numpy.median](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.median.html)  | float64 | float64 | Same | X | X| X|
 | min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | Same | | Same | | | |
 | mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | Same | | Same | | | |
-| norm  | [numpy.linalg.norm](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.linalg.norm.html) | float64 | | Same | X| X| |
-| prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | | X| X| |
-| std  | [num.std](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.std.html)  | | | | X| X| |
-| sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | | | | X| X| |
-| var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | X| X| |
-| cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)  | | | | X| X| |
-| cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | | | | X| X| |
-| renorm  | None  | | | | X| X| |
+| norm  | [numpy.linalg.norm](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.linalg.norm.html) | float64 | | Same | X| X| X|
+| prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | | X| X| X|
+| std  | [num.std](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.std.html)  | | | | X| X| X|
+| sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | | | | X| X| X|
+| var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | X| X| X|
+| cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)  | | | | X| X| X|
+| cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | | | | X| X| X|
+| renorm  | None  | | | | X| X| X |
