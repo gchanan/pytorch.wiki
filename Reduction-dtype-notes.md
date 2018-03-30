@@ -11,8 +11,8 @@
 | std  | [num.std](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.std.html)  | float64 | float64| same | N/I | N/I | |
 | sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | int64| uint64| same | same |  same |  |
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | float64 | float64| same | N/I | N/I | |
-| cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)   | int64| uint64| same | X| X| X|
-| cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | int64| uint64| same | X| X| X|
+| cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)   | int64| uint64| same | same | same | |
+| cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | int64| uint64| same | same | same |  |
 | renorm  | None  | N/A | N/A | N/A | N/I| N/I|  |
 
 - N/I: Not Implemented
