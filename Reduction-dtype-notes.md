@@ -1,6 +1,6 @@
 | Function  | NumPy Equivalent | NumPy Int | NumPy Float |
 | ------------- | ------------- | ---------- | --------- |
-| kthvalue  | Content Cell  | | |
+| kthvalue  | [numpy.partition](https://docs.scipy.org/doc/numpy-1.10.0/reference/generated/numpy.partition.html)  | | |
 | max  | Content Cell  | | |
 | mean  | Content Cell  | | |
 | median  | Content Cell  | | |
