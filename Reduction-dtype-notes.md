@@ -7,7 +7,7 @@
 | min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | | | |
 | mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | | | | |
 | norm  | Content Cell  | | | | |
-| prod  | Content Cell  | | | | |
+| prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | | |
 | std  | Content Cell  | | | | |
 | sum  | Content Cell  | | | | |
 | var  | Content Cell  | | | | |
