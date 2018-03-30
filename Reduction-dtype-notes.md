@@ -11,6 +11,6 @@
 | std  | Content Cell  | | | | |
 | sum  | [numpy.sum](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.sum.html)  | | | | |
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | |
-| cumprod  | Content Cell  | | | | |
-| cumsum  | Content Cell  | | | | |
+| cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)  | | | | |
+| cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | | | | |
 | renorm  | Content Cell  | | | | |
