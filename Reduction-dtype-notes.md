@@ -13,4 +13,4 @@
 | var  | [numpy.var](https://docs.scipy.org/doc/numpy/reference/generated/numpy.var.html)  | | | | |
 | cumprod  | [numpy.cumprod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumprod.html)  | | | | |
 | cumsum  | [numpy.cumsum](https://docs.scipy.org/doc/numpy/reference/generated/numpy.cumsum.html)  | | | | |
-| renorm  | Content Cell  | | | | |
+| renorm  | None  | | | | |
