@@ -3,7 +3,7 @@
 | kthvalue  | [numpy.partition](https://docs.scipy.org/doc/numpy-1.10.0/reference/generated/numpy.partition.html)  | | |
 | max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  | | |
 | mean  | [numpy.mean](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.mean.html)  | | |
-| median  | Content Cell  | | |
+| median  | [numpy.median](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.median.html)  | | |
 | min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | |
 | mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | | |
 | norm  | Content Cell  | | |
