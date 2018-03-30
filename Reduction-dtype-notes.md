@@ -5,7 +5,7 @@
 | mean  | Content Cell  | | |
 | median  | Content Cell  | | |
 | min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | |
-| mode  | Content Cell  | | |
+| mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | | |
 | norm  | Content Cell  | | |
 | prod  | Content Cell  | | |
 | std  | Content Cell  | | |
