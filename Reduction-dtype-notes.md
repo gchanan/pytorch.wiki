@@ -4,7 +4,7 @@
 | max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  |Same | Same | | |
 | mean  | [numpy.mean](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.mean.html)  | | | X| X|
 | median  | [numpy.median](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.median.html)  | | | X | X| 
-| min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | | X| X|
+| min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | Same | Same | | |
 | mode  | [scipy.stats.mode](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mode.html)  | | | X| X|
 | norm  | [numpy.linalg.norm](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.linalg.norm.html) | | | X| X|
 | prod  | [numpy.prod](https://docs.scipy.org/doc/numpy/reference/generated/numpy.prod.html)  | | | X| X|
