@@ -4,7 +4,7 @@
 | max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  | | |
 | mean  | Content Cell  | | |
 | median  | Content Cell  | | |
-| min  | Content Cell  | | |
+| min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | |
 | mode  | Content Cell  | | |
 | norm  | Content Cell  | | |
 | prod  | Content Cell  | | |
