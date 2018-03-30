@@ -1,7 +1,7 @@
 | Function  | NumPy Equivalent | NumPy Int | NumPy Float | PyTorch Int | PyTorch Float |
 | ------------- | ------------- | ---------- | --------- | ----------- | ------------- |
 | kthvalue  | [numpy.partition](https://docs.scipy.org/doc/numpy-1.10.0/reference/generated/numpy.partition.html)  | Same | Same | | |
-| max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  | | | X|X |
+| max  | [numpy.amax](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amax.html#numpy.amax)  |Same | Same | | |
 | mean  | [numpy.mean](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.mean.html)  | | | X| X|
 | median  | [numpy.median](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.median.html)  | | | X | X| 
 | min  | [numpy.amin](https://docs.scipy.org/doc/numpy/reference/generated/numpy.amin.html)  | | | X| X|
