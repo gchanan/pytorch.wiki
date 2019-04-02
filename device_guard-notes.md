@@ -9,3 +9,15 @@ y.set_(x)
 ```
 
 and this would automatically change the device.  But this doesn't work (without virtual functions) because of the lack of variable/tensor merge.
+
+| Function | Valid? | Explanation |
+| ------------- | ------------- | ----------- |
+| as_strided(Tensor(a) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a)  | Content Cell  | |
+| as_strided_(Tensor(a!) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a!)  | Content Cell  | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
