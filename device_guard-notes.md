@@ -28,8 +28,8 @@ and this would automatically change the device.  But this doesn't work (without 
 | _dimV(Tensor self) -> int | Y |
 | _nnz(Tensor self) -> int | Y |
 | is_coalesced(Tensor self) -> bool | Y |
-| numel(Tensor self) -> int | |
-| is_set_to(Tensor self, Tensor tensor) -> bool | |
+| numel(Tensor self) -> int | Y |
+| is_set_to(Tensor self, Tensor tensor) -> bool | Y |
 
 
 ## Other
