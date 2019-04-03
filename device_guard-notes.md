@@ -11,8 +11,8 @@ y.set_(x)
 and this would automatically change the device.  But this doesn't work (without virtual functions) because of the lack of variable/tensor merge.
 
 ## Reading properties
-| Function | Valid? | Explanation |
-| ------------- | ------------- | ----------- |
+| Function | Valid?
+| ------------- | ------------- |
 | cudnn_is_acceptable(Tensor self) -> bool | |
 | is_distributed(Tensor self) -> bool | |
 | is_floating_point(Tensor self) -> bool | |
