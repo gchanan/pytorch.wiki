@@ -43,9 +43,9 @@ and this would automatically change the device.  But this doesn't work (without 
 | squeeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
 | unsqueeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
 | transpose_(Tensor(a!) self, int dim0, int dim1) -> Tensor(a!) | |
-| set_(Tensor(a!) self, Storage source) -> Tensor(a!) | |
-| set_(Tensor(a!) self, Storage source, int storage_offset, int[] size, int[] stride=[]) -> Tensor(a!) | |
-| set_(Tensor(a!) self, Tensor source) -> Tensor(a!) | |
+| set_(Tensor(a!) self, Storage source) -> Tensor(a!) | Y | we check |
+| set_(Tensor(a!) self, Storage source, int storage_offset, int[] size, int[] stride=[]) -> Tensor(a!) | Y | we check |
+| set_(Tensor(a!) self, Tensor source) -> Tensor(a!) | Y | we check |
 | set_(Tensor(a!) self) -> Tensor(a!) | |
 
 ## Other
