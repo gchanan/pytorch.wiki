@@ -30,6 +30,9 @@ and this would automatically change the device.  But this doesn't work (without 
 | is_coalesced(Tensor self) -> bool | Y |
 | numel(Tensor self) -> int | Y |
 | is_set_to(Tensor self, Tensor tensor) -> bool | Y |
+| data_ptr(Tensor self) -> void* | |
+| _indices(Tensor(a) self) -> Tensor(a) | |
+| _values(Tensor(a) self) -> Tensor(a) | |
 
 ## Inplace
 | Function | Valid? | Explanation |
@@ -72,8 +75,6 @@ and this would automatically change the device.  But this doesn't work (without 
 | transpose(Tensor(a) self, int dim0, int dim1) -> Tensor(a) | |
 | unsqueeze(Tensor(a) self, int dim) -> Tensor(a) | |
 | view_as(Tensor self, Tensor other) -> Tensor | |
-| _indices(Tensor(a) self) -> Tensor(a) | |
-| _values(Tensor(a) self) -> Tensor(a) | |
 | _coalesced_(Tensor(a!) self, bool coalesced) -> Tensor(a!) | |
 | indices(Tensor(a) self) -> Tensor(a) | |
 | values(Tensor(a) self) -> Tensor(a) | |
@@ -81,6 +82,5 @@ and this would automatically change the device.  But this doesn't work (without 
 | to(Tensor self, Device device, ScalarType dtype, bool non_blocking=False, bool copy=False) -> Tensor | |
 | to(Tensor self, ScalarType dtype, bool non_blocking=False, bool copy=False) -> Tensor | |
 | to(Tensor self, Tensor other, bool non_blocking=False, bool copy=False) -> Tensor | |
-| data_ptr(Tensor self) -> void* | |
 | view(Tensor(a) self, int[] size) -> Tensor(a) | |
 | unfold(Tensor(a) self, int dimension, int size, int step) -> Tensor(a) | |
