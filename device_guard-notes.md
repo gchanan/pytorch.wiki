@@ -22,11 +22,11 @@ and this would automatically change the device.  But this doesn't work (without 
 | is_signed(Tensor self) -> bool | |
 | size(Tensor self, int dim) -> int | |
 | stride(Tensor self, int dim) -> int | |
-| sparse_dim(Tensor self) -> int | |
-| _dimI(Tensor self) -> int | |
-| dense_dim(Tensor self) -> int | |
-| _dimV(Tensor self) -> int | |
-| _nnz(Tensor self) -> int | |
+| sparse_dim(Tensor self) -> int | Y |
+| _dimI(Tensor self) -> int | Y |
+| dense_dim(Tensor self) -> int | Y |
+| _dimV(Tensor self) -> int | Y |
+| _nnz(Tensor self) -> int | Y |
 | is_coalesced(Tensor self) -> bool | |
 | numel(Tensor self) -> int | |
 | is_set_to(Tensor self, Tensor tensor) -> bool | |
