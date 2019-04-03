@@ -14,12 +14,12 @@ and this would automatically change the device.  But this doesn't work (without 
 | Function | Valid?
 | ------------- | ------------- |
 | cudnn_is_acceptable(Tensor self) -> bool | Y |
-| is_distributed(Tensor self) -> bool | |
-| is_floating_point(Tensor self) -> bool | |
-| is_complex(Tensor self) -> bool | |
+| is_distributed(Tensor self) -> bool | Y |
+| is_floating_point(Tensor self) -> bool | Y |
+| is_complex(Tensor self) -> bool | Y |
 | is_nonzero(Tensor self) -> bool | |
 | is_same_size(Tensor self, Tensor other) -> bool | Y |
-| is_signed(Tensor self) -> bool | |
+| is_signed(Tensor self) -> bool | Y |
 | size(Tensor self, int dim) -> int | Y|
 | stride(Tensor self, int dim) -> int | Y |
 | sparse_dim(Tensor self) -> int | Y |
