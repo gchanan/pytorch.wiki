@@ -30,9 +30,9 @@ and this would automatically change the device.  But this doesn't work (without 
 | is_coalesced(Tensor self) -> bool | Y |
 | numel(Tensor self) -> int | Y |
 | is_set_to(Tensor self, Tensor tensor) -> bool | Y |
-| data_ptr(Tensor self) -> void* | |
-| _indices(Tensor(a) self) -> Tensor(a) | |
-| _values(Tensor(a) self) -> Tensor(a) | |
+| data_ptr(Tensor self) -> void* | Y |
+| _indices(Tensor(a) self) -> Tensor(a) | Y |
+| _values(Tensor(a) self) -> Tensor(a) | Y |
 
 ## Inplace
 | Function | Valid? | Explanation |
