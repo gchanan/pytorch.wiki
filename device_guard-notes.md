@@ -46,7 +46,7 @@ and this would automatically change the device.  But this doesn't work (without 
 | set_(Tensor(a!) self, Storage source) -> Tensor(a!) | Y | we check |
 | set_(Tensor(a!) self, Storage source, int storage_offset, int[] size, int[] stride=[]) -> Tensor(a!) | Y | we check |
 | set_(Tensor(a!) self, Tensor source) -> Tensor(a!) | Y | we check |
-| set_(Tensor(a!) self) -> Tensor(a!) | |
+| set_(Tensor(a!) self) -> Tensor(a!) | **N** |
 
 ## Other
 | Function | Valid? | Explanation |
