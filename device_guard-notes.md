@@ -17,7 +17,7 @@ and this would automatically change the device.  But this doesn't work (without 
 | is_distributed(Tensor self) -> bool | Y |
 | is_floating_point(Tensor self) -> bool | Y |
 | is_complex(Tensor self) -> bool | Y |
-| is_nonzero(Tensor self) -> bool | |
+| is_nonzero(Tensor self) -> bool | Y |
 | is_same_size(Tensor self, Tensor other) -> bool | Y |
 | is_signed(Tensor self) -> bool | Y |
 | size(Tensor self, int dim) -> int | Y|
