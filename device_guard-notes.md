@@ -31,15 +31,26 @@ and this would automatically change the device.  But this doesn't work (without 
 | numel(Tensor self) -> int | Y |
 | is_set_to(Tensor self, Tensor tensor) -> bool | Y |
 
+## Inplace
+| Function | Valid? | Explanation |
+| ------------- | ------------- | ----------- |
+| as_strided_(Tensor(a!) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a!) | |
+| resize_(Tensor(a!) self, int[] size) -> Tensor(a!) | |
+| squeeze_(Tensor(a!) self) -> Tensor(a!) | |
+| squeeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
+| unsqueeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
+| transpose_(Tensor(a!) self, int dim0, int dim1) -> Tensor(a!) | |
+| set_(Tensor(a!) self, Storage source) -> Tensor(a!) | |
+| set_(Tensor(a!) self, Storage source, int storage_offset, int[] size, int[] stride=[]) -> Tensor(a!) | |
+| set_(Tensor(a!) self, Tensor source) -> Tensor(a!) | |
+| set_(Tensor(a!) self) -> Tensor(a!) | |
 
 ## Other
 | Function | Valid? | Explanation |
 | ------------- | ------------- | ----------- |
 | as_strided(Tensor(a) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a) | |
-| as_strided_(Tensor(a!) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a!) | |
 | broadcast_tensors(Tensor[] tensors) -> Tensor[] | |
 | chunk(Tensor(a) self, int chunks, int dim=0) -> Tensor(a)[] | |
-| resize_(Tensor(a!) self, int[] size) -> Tensor(a!) | |
 | empty(int[] size, *, Tensor(a!) out) -> Tensor(a!) | |
 | empty_like(Tensor self) -> Tensor | |
 | empty_like(Tensor self, *, ScalarType dtype, Layout layout, Device device, bool pin_memory) -> Tensor | |
@@ -55,15 +66,11 @@ and this would automatically change the device.  But this doesn't work (without 
 | split_with_sizes(Tensor self, int[] split_sizes, int dim=0) -> Tensor[] | |
 | squeeze(Tensor(a) self) -> Tensor(a) | |
 | squeeze(Tensor(a) self, int dim) -> Tensor(a) | |
-| squeeze_(Tensor(a!) self) -> Tensor(a!) | |
-| squeeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
 | sum_to_size(Tensor self, int[] size) -> Tensor | |
 | t(Tensor(a) self) -> Tensor(a) | |
 | t_(Tensor(a!) self) -> Tensor(a!) | |
 | transpose(Tensor(a) self, int dim0, int dim1) -> Tensor(a) | |
-| transpose_(Tensor(a!) self, int dim0, int dim1) -> Tensor(a!) | |
 | unsqueeze(Tensor(a) self, int dim) -> Tensor(a) | |
-| unsqueeze_(Tensor(a!) self, int dim) -> Tensor(a!) | |
 | view_as(Tensor self, Tensor other) -> Tensor | |
 | _indices(Tensor(a) self) -> Tensor(a) | |
 | _values(Tensor(a) self) -> Tensor(a) | |
@@ -75,9 +82,5 @@ and this would automatically change the device.  But this doesn't work (without 
 | to(Tensor self, ScalarType dtype, bool non_blocking=False, bool copy=False) -> Tensor | |
 | to(Tensor self, Tensor other, bool non_blocking=False, bool copy=False) -> Tensor | |
 | data_ptr(Tensor self) -> void* | |
-| set_(Tensor(a!) self, Storage source) -> Tensor(a!) | |
-| set_(Tensor(a!) self, Storage source, int storage_offset, int[] size, int[] stride=[]) -> Tensor(a!) | |
-| set_(Tensor(a!) self, Tensor source) -> Tensor(a!) | |
-| set_(Tensor(a!) self) -> Tensor(a!) | |
 | view(Tensor(a) self, int[] size) -> Tensor(a) | |
 | unfold(Tensor(a) self, int dimension, int size, int step) -> Tensor(a) | |
