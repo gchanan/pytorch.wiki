@@ -13,15 +13,15 @@ and this would automatically change the device.  But this doesn't work (without 
 ## Reading properties
 | Function | Valid?
 | ------------- | ------------- |
-| cudnn_is_acceptable(Tensor self) -> bool | |
+| cudnn_is_acceptable(Tensor self) -> bool | Y |
 | is_distributed(Tensor self) -> bool | |
 | is_floating_point(Tensor self) -> bool | |
 | is_complex(Tensor self) -> bool | |
 | is_nonzero(Tensor self) -> bool | |
-| is_same_size(Tensor self, Tensor other) -> bool | |
+| is_same_size(Tensor self, Tensor other) -> bool | Y |
 | is_signed(Tensor self) -> bool | |
-| size(Tensor self, int dim) -> int | |
-| stride(Tensor self, int dim) -> int | |
+| size(Tensor self, int dim) -> int | Y|
+| stride(Tensor self, int dim) -> int | Y |
 | sparse_dim(Tensor self) -> int | Y |
 | _dimI(Tensor self) -> int | Y |
 | dense_dim(Tensor self) -> int | Y |
