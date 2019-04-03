@@ -39,7 +39,7 @@ and this would automatically change the device.  But this doesn't work (without 
 | ------------- | ------------- | ----------- |
 | as_strided_(Tensor(a!) self, int[] size, int[] stride, int? storage_offset=None) -> Tensor(a!) | |
 | resize_(Tensor(a!) self, int[] size) -> Tensor(a!) | |
-| squeeze_(Tensor(a!) self) -> Tensor(a!) | |
+| squeeze_(Tensor(a!) self) -> Tensor(a!) | only calls as_strided_ |
 | squeeze_(Tensor(a!) self, int dim) -> Tensor(a!) | Y | only calls as_strided_ |
 | unsqueeze_(Tensor(a!) self, int dim) -> Tensor(a!) | Y | only calls as_strided_ |
 | transpose_(Tensor(a!) self, int dim0, int dim1) -> Tensor(a!) | |
